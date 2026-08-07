@@ -74,16 +74,16 @@ function RunWizard() {
       {/* Header */}
       <div className="mb-10">
         <div className="badge border-neon-green/30 text-neon-green mb-4">
-          <Zap className="w-3 h-3" /> Launch Pad
+          <Zap className="w-3 h-3" /> Live Mode · Launch Pad
         </div>
-        <h1 className="section-heading mb-3">Crash Test Your Agent</h1>
+        <h1 className="section-heading mb-3">Benchmark Your Agent</h1>
         <p className="text-muted max-w-2xl">
-          Connect Cursor, Claude Code, Codex, or any AI agent. The CLI bridge feeds requirements
-          to your terminal. The platform runs chaos tests and generates your report.
+          Live Mode only. Connect Cursor, Claude Code, Codex, or any agent via CLI.
+          Real chaos tests run on your local project.
         </p>
       </div>
 
-      {/* API Status */}
+      {/* Live Mode gate */}
       <div className={cn(
         "glass-panel p-4 mb-8 flex items-start gap-4",
         apiOnline === true && "border-neon-green/30",
@@ -91,25 +91,19 @@ function RunWizard() {
       )}>
         <Server className={cn("w-5 h-5 mt-0.5 shrink-0", apiOnline ? "text-neon-green" : "text-neon-yellow")} />
         <div className="flex-1">
+          <p className="text-xs font-mono text-neon-green mb-1">LIVE MODE ONLY</p>
           {apiOnline === null && <p className="text-sm text-muted">Checking API...</p>}
           {apiOnline === true && (
-            <p className="text-sm text-neon-green font-mono">✓ Crash Test API online — ready for live agent testing</p>
+            <p className="text-sm text-neon-green font-mono">✓ API online — ready to benchmark your agent</p>
           )}
           {apiOnline === false && (
             <>
-              <p className="text-sm text-neon-yellow font-mono mb-3">⚠ API offline — start locally to crash test real agents</p>
-              <div className="bg-surface-elevated rounded-lg p-3 font-mono text-xs space-y-2">
-                <p className="text-muted"># Terminal 1 — start platform</p>
-                <p className="text-neon-cyan">npm install && cd backend && npm install && cd ..</p>
-                <p className="text-neon-cyan">npm run dev:all</p>
-                <p className="text-muted mt-2"># Then refresh this page</p>
-              </div>
+              <p className="text-sm text-neon-yellow font-mono mb-3">Live Mode requires local setup. Complete installation first.</p>
+              <Link href="/live/" className="btn-primary text-xs">Go to Live Mode Setup →</Link>
             </>
           )}
         </div>
-        <Link href="/crash-test/?demo=true" className="btn-ghost text-xs shrink-0">
-          Try Demo →
-        </Link>
+        <Link href="/online/" className="btn-ghost text-xs shrink-0">Online Mode</Link>
       </div>
 
       {/* Step indicators */}

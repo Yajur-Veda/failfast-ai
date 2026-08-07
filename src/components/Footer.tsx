@@ -24,12 +24,22 @@ export function Footer() {
           </div>
 
           <div>
-            <h4 className="font-semibold text-sm mb-4 uppercase tracking-wider text-foreground/80">Platform</h4>
+            <h4 className="font-semibold text-sm mb-4 uppercase tracking-wider text-foreground/80">Online Mode</h4>
             <ul className="space-y-2 text-sm">
-              <li><Link href="/challenges" className="text-foreground/60 hover:text-neon-green transition-colors">Challenges</Link></li>
-              <li><Link href="/leaderboard" className="text-foreground/60 hover:text-neon-green transition-colors">Leaderboard</Link></li>
-              <li><Link href="/compare" className="text-foreground/60 hover:text-neon-green transition-colors">Compare</Link></li>
-              <li><Link href="/create" className="text-foreground/60 hover:text-neon-green transition-colors">Create Challenge</Link></li>
+              <li><Link href="/online/" className="text-foreground/60 hover:text-neon-cyan transition-colors">Online Hub</Link></li>
+              <li><Link href="/challenges/" className="text-foreground/60 hover:text-neon-cyan transition-colors">Challenges</Link></li>
+              <li><Link href="/leaderboard/" className="text-foreground/60 hover:text-neon-cyan transition-colors">Leaderboard</Link></li>
+              <li><Link href="/compare/" className="text-foreground/60 hover:text-neon-cyan transition-colors">Compare</Link></li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 className="font-semibold text-sm mb-4 uppercase tracking-wider text-foreground/80">Live Mode</h4>
+            <ul className="space-y-2 text-sm">
+              <li><Link href="/live/" className="text-foreground/60 hover:text-neon-green transition-colors">Live Hub</Link></li>
+              <li><Link href="/setup/" className="text-foreground/60 hover:text-neon-green transition-colors">Setup Guide</Link></li>
+              <li><Link href="/run/" className="text-foreground/60 hover:text-neon-green transition-colors">Launch Pad</Link></li>
+              <li><Link href="/create/" className="text-foreground/60 hover:text-neon-green transition-colors">Create Challenge</Link></li>
             </ul>
           </div>
 
@@ -37,8 +47,7 @@ export function Footer() {
             <h4 className="font-semibold text-sm mb-4 uppercase tracking-wider text-foreground/80">Resources</h4>
             <ul className="space-y-2 text-sm">
               <li><a href="https://github.com/shubhransh-gupta/ai-agent-crash-test" className="text-foreground/60 hover:text-neon-green transition-colors">GitHub</a></li>
-              <li><Link href="/setup/" className="text-foreground/60 hover:text-neon-green transition-colors">Setup Guide</Link></li>
-              <li><Link href="/how-it-works" className="text-foreground/60 hover:text-neon-green transition-colors">How It Works</Link></li>
+              <li><Link href="/how-it-works/" className="text-foreground/60 hover:text-neon-green transition-colors">How It Works</Link></li>
               <li><span className="text-foreground/40">Privacy</span></li>
               <li><span className="text-foreground/40">Terms</span></li>
             </ul>

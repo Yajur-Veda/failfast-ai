@@ -1,6 +1,8 @@
 "use client";
 
+import Link from "next/link";
 import { COMPARISON } from "@/lib/mock-data";
+import { ModeBadge } from "@/components/PlatformModeProvider";
 import type { Scorecard } from "@/lib/types";
 
 const METRICS: (keyof Scorecard)[] = [
@@ -51,9 +53,13 @@ export default function ComparePage() {
   return (
     <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
       <div className="mb-10 text-center">
+        <ModeBadge className="mb-4 inline-flex" />
         <h1 className="section-heading mb-3">Agent Comparison</h1>
-        <p className="text-muted">Head-to-head crash test results.</p>
-        <p className="badge mt-4 border-neon-yellow/30 text-neon-yellow">Demo / Mock Data</p>
+        <p className="text-muted">Online Mode — sample head-to-head results (mock data).</p>
+        <p className="badge mt-4 border-neon-cyan/30 text-neon-cyan">Sample / Mock Data Only</p>
+        <p className="text-xs text-muted mt-3 font-mono">
+          <Link href="/live/" className="text-neon-green hover:underline">Live Mode</Link> — compare your own agent runs
+        </p>
       </div>
 
       <div className="glass-panel p-8 mb-8">

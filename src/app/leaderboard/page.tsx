@@ -1,7 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { LEADERBOARD } from "@/lib/mock-data";
+import { ModeBadge } from "@/components/PlatformModeProvider";
 import { cn } from "@/lib/utils";
 
 export default function LeaderboardPage() {
@@ -22,9 +24,14 @@ export default function LeaderboardPage() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
       <div className="mb-10">
+        <ModeBadge className="mb-4" />
         <h1 className="section-heading mb-3">Leaderboard</h1>
-        <p className="text-muted mb-4">Global agent rankings across all crash tests.</p>
-        <p className="badge border-neon-yellow/30 text-neon-yellow">Demo / Mock Data</p>
+        <p className="text-muted mb-4">Online Mode — sample benchmark rankings (mock data).</p>
+        <p className="badge border-neon-cyan/30 text-neon-cyan">Sample / Mock Data Only</p>
+        <p className="text-xs text-muted mt-3 font-mono">
+          Real results appear in Live Mode after you run a crash test.{" "}
+          <Link href="/live/" className="text-neon-green hover:underline">Setup Live Mode →</Link>
+        </p>
       </div>
 
       <div className="flex flex-wrap gap-4 mb-8">

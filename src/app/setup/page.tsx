@@ -70,6 +70,14 @@ export default function SetupPage() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
       {/* Header */}
+      <div className="glass-panel p-6 mb-10 border-neon-yellow/30">
+        <p className="text-sm font-semibold mb-2">Running on GitHub Pages?</p>
+        <p className="text-sm text-muted">
+          This page documents Live Mode setup. The hosted site is Online Mode only (mock demos).
+          Clone the repo and run locally to activate Live Mode.
+        </p>
+      </div>
+
       <div className="mb-10">
         <div className="badge border-neon-cyan/30 text-neon-cyan mb-4">
           <BookOpen className="w-3 h-3" /> Setup Guide

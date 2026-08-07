@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { cn, renderDifficulty } from "@/lib/utils";
 import type { Challenge } from "@/lib/types";
+import { usePlatformMode } from "@/components/PlatformModeProvider";
 
 interface ChallengeCardProps {
   challenge: Challenge;
@@ -10,6 +11,8 @@ interface ChallengeCardProps {
 }
 
 export function ChallengeCard({ challenge, className }: ChallengeCardProps) {
+  const { mode } = usePlatformMode();
+
   return (
     <div className={cn("glass-panel p-6 hover:border-neon-green/30 transition-all duration-300 group", className)}>
       <div className="flex items-start justify-between mb-4">
@@ -48,19 +51,30 @@ export function ChallengeCard({ challenge, className }: ChallengeCardProps) {
       </div>
 
       <div className="flex gap-2 mt-5">
-        <Link
-          href={`/run/?challenge=${challenge.id}`}
-          className="btn-primary flex-1 text-sm py-2.5 text-center"
-        >
-          Test Your Agent
-        </Link>
-        <Link
-          href={`/crash-test/?challenge=${challenge.id}&demo=true`}
-          className="btn-secondary text-sm py-2.5 px-3"
-          title="Watch simulated demo"
-        >
-          Demo
-        </Link>
+        {mode === "live" ? (
+          <>
+            <Link
+              href={`/run/?challenge=${challenge.id}`}
+              className="btn-primary flex-1 text-sm py-2.5 text-center"
+            >
+              Test Your Agent
+            </Link>
+            <Link
+              href={`/crash-test/?challenge=${challenge.id}&demo=true`}
+              className="btn-secondary text-sm py-2.5 px-3"
+              title="Watch simulated demo"
+            >
+              Demo
+            </Link>
+          </>
+        ) : (
+          <Link
+            href={`/crash-test/?challenge=${challenge.id}&demo=true`}
+            className="btn-primary flex-1 text-sm py-2.5 text-center"
+          >
+            Watch Demo
+          </Link>
+        )}
       </div>
     </div>
   );

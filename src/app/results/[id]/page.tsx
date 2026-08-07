@@ -83,7 +83,7 @@ export default function ResultsPage() {
     <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8">
       {/* Score Header */}
       <div className="text-center mb-12">
-        <span className="badge mb-4 inline-flex">{isDemo ? "Demo Report" : "Live Report"}</span>
+        <span className="badge mb-4 inline-flex">{isDemo ? "Online Mode · Sample Report" : "Live Mode · Real Report"}</span>
         <div className="inline-block glass-panel p-8 md:p-10 border-neon-green/20 neon-glow-green font-mono">
           <div className="text-xs text-neon-cyan tracking-widest mb-4">CRASH TEST COMPLETE</div>
           <div className="text-6xl md:text-7xl font-bold text-neon-green mb-2">

@@ -183,13 +183,13 @@ function CrashTestLayout({
       </div>
 
       {mode === "demo" && phase === "setup" && (
-        <div className="glass-panel p-5 mb-6 border-neon-yellow/30">
-          <p className="text-sm font-semibold mb-2">This is a simulated demo — not your real agent</p>
+        <div className="glass-panel p-5 mb-6 border-neon-cyan/30">
+          <p className="text-sm font-semibold mb-1 text-neon-cyan">Online Mode · Simulated Demo</p>
           <p className="text-xs text-muted font-mono mb-3">
-            To crash test Cursor, Codex, or Claude Code in your terminal with live chaos tests and a real report:
+            This is mock data — not your real agent. To benchmark Cursor, Codex, or Claude Code locally:
           </p>
-          <Link href="/run/" className="btn-primary text-sm">
-            Open Launch Pad — Test Your Agent →
+          <Link href="/live/" className="btn-primary text-sm">
+            Switch to Live Mode →
           </Link>
         </div>
       )}

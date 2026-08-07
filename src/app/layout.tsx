@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
-import { ApiStatusBanner } from "@/components/ApiStatusBanner";
+import { ModeBar } from "@/components/ModeBar";
+import { PlatformModeProvider } from "@/components/PlatformModeProvider";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -35,13 +36,17 @@ export default function RootLayout({
   return (
     <html lang="en" className="dark">
       <body className={`${geistSans.variable} ${geistMono.variable} font-sans min-h-screen`}>
-        <div className="relative min-h-screen bg-background bg-grid-pattern bg-grid">
-          <div className="absolute inset-0 bg-gradient-to-b from-background via-transparent to-background pointer-events-none" />
-          <Navbar />
-          <ApiStatusBanner />
-          <main className="relative z-10 pt-20">{children}</main>
-          <Footer />
-        </div>
+        <PlatformModeProvider>
+          <div className="relative min-h-screen bg-background bg-grid-pattern bg-grid">
+            <div className="absolute inset-0 bg-gradient-to-b from-background via-transparent to-background pointer-events-none" />
+            <div className="fixed top-0 left-0 right-0 z-50">
+              <Navbar />
+              <ModeBar />
+            </div>
+            <main className="relative z-10 pt-[7.5rem] sm:pt-[7rem]">{children}</main>
+            <Footer />
+          </div>
+        </PlatformModeProvider>
       </body>
     </html>
   );
