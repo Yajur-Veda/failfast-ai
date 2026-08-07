@@ -65,10 +65,12 @@ export interface CrashTestRun {
 export type WsMessage =
   | { type: "feed"; event: FeedEvent }
   | { type: "level"; level: number; totalLevels: number }
-  | { type: "status"; status: CrashTestRun["status"] }
+  | { type: "status"; status: string }
   | { type: "activity"; step: string; status: "pending" | "running" | "done" | "failed" }
   | { type: "system"; systemStatus: { label: string; status: "pass" | "warning" | "fail" }[] }
-  | { type: "complete"; runId: string; score: number; levelsSurvived: number; verdict: string };
+  | { type: "complete"; runId: string; score: number; levelsSurvived: number; verdict: string }
+  | { type: "cli"; connected: boolean }
+  | { type: "instruction"; level: number; requirement: string; adversarialEvent?: string; tests: string[] };
 
 export interface AgentRunRequest {
   challengeId: string;

@@ -182,6 +182,18 @@ function CrashTestLayout({
         <h1 className="text-2xl sm:text-3xl font-bold font-mono tracking-tight">AI AGENT CRASH LAB</h1>
       </div>
 
+      {mode === "demo" && phase === "setup" && (
+        <div className="glass-panel p-5 mb-6 border-neon-yellow/30">
+          <p className="text-sm font-semibold mb-2">This is a simulated demo — not your real agent</p>
+          <p className="text-xs text-muted font-mono mb-3">
+            To crash test Cursor, Codex, or Claude Code in your terminal with live chaos tests and a real report:
+          </p>
+          <Link href="/run/" className="btn-primary text-sm">
+            Open Launch Pad — Test Your Agent →
+          </Link>
+        </div>
+      )}
+
       {error && (
         <div className="glass-panel p-4 mb-6 border-neon-red/30 text-neon-red font-mono text-sm">
           {error}

@@ -9,6 +9,10 @@ backend/node_modules
 backend/dist
 backend/.sandboxes
 
+# cli
+cli/node_modules
+cli/dist
+
 # testing
 /coverage
 

@@ -4,6 +4,7 @@ import { createServer } from "node:http";
 import { WebSocketServer } from "ws";
 import { config } from "./config.js";
 import { crashTestRouter } from "./routes/crash-test.js";
+import { sessionsRouter } from "./routes/sessions.js";
 import { wsHub } from "./websocket/hub.js";
 
 const app = express();
@@ -13,6 +14,7 @@ app.use(cors({ origin: config.corsOrigin }));
 app.use(express.json());
 
 app.use("/api", crashTestRouter);
+app.use("/api", sessionsRouter);
 
 const wss = new WebSocketServer({ server, path: "/ws" });
 

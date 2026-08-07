@@ -47,12 +47,21 @@ export function ChallengeCard({ challenge, className }: ChallengeCardProps) {
         </div>
       </div>
 
-      <Link
-        href={`/crash-test/?challenge=${challenge.id}&demo=true`}
-        className="btn-primary w-full mt-5 text-sm py-2.5"
-      >
-        Run Crash Test
-      </Link>
+      <div className="flex gap-2 mt-5">
+        <Link
+          href={`/run/?challenge=${challenge.id}`}
+          className="btn-primary flex-1 text-sm py-2.5 text-center"
+        >
+          Test Your Agent
+        </Link>
+        <Link
+          href={`/crash-test/?challenge=${challenge.id}&demo=true`}
+          className="btn-secondary text-sm py-2.5 px-3"
+          title="Watch simulated demo"
+        >
+          Demo
+        </Link>
+      </div>
     </div>
   );
 }

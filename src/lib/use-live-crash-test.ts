@@ -95,10 +95,11 @@ export function useLiveCrashTest({
 
       setRunId(response.runId);
 
-      wsRef.current = connectCrashTestWs(response.runId, handleWsMessage, () => {
+      wsRef.current = connectCrashTestWs(response.runId, handleWsMessage);
+      wsRef.current.onclose = () => {
         setError("WebSocket connection failed");
         setPhase("error");
-      });
+      };
     } catch (err) {
       setError(err instanceof Error ? err.message : "Failed to start crash test");
       setPhase("error");

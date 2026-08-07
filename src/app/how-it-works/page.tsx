@@ -91,6 +91,22 @@ export default function HowItWorksPage() {
         </blockquote>
       </div>
 
+      {/* Real agent testing */}
+      <div className="glass-panel p-8 mb-12 border-neon-cyan/20">
+        <h2 className="text-xl font-bold mb-4">Crash Test Your Real Agent</h2>
+        <p className="text-muted text-sm mb-4">
+          GitHub Pages shows the UI only. To test Cursor, Codex, or Claude Code in your terminal:
+        </p>
+        <ol className="space-y-3 font-mono text-sm text-muted mb-6">
+          <li><span className="text-neon-cyan">1.</span> Clone repo → <code className="text-neon-green">npm run dev:all</code></li>
+          <li><span className="text-neon-cyan">2.</span> Open <Link href="/run/" className="text-neon-green hover:underline">Launch Pad</Link> → pick agent + challenge</li>
+          <li><span className="text-neon-cyan">3.</span> Run CLI in your project: <code className="text-neon-green">node cli/dist/index.js connect --session &lt;id&gt;</code></li>
+          <li><span className="text-neon-cyan">4.</span> Paste each level requirement into Cursor/Codex → press ENTER when done</li>
+          <li><span className="text-neon-cyan">5.</span> Watch live monitor + get your report</li>
+        </ol>
+        <Link href="/setup/" className="btn-primary">Read Full Setup Guide →</Link>
+      </div>
+
       {/* Three steps */}
       <div className="grid md:grid-cols-3 gap-6 mb-16">
         {[
@@ -167,10 +183,15 @@ ${CHAOS_MODULES.map((m) => `├── ${m}`).join("\n")}`}</pre>
         ))}
       </div>
 
-      <div className="text-center">
-        <Link href="/crash-test/?demo=true" className="btn-primary text-base">
-          💀 Try Demo Crash Test
+      <div className="text-center space-y-4">
+        <Link href="/run/" className="btn-primary text-base">
+          💀 Crash Test Your Agent
         </Link>
+        <div>
+          <Link href="/crash-test/?demo=true" className="btn-ghost text-sm">
+            or watch the simulated demo →
+          </Link>
+        </div>
       </div>
     </div>
   );

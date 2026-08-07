@@ -2,121 +2,94 @@
 
 > **Don't ask an AI coding agent if it can code. Try to break its code.**
 
-A benchmark and adversarial testing platform for AI coding agents. Give an agent a simple task, then progressively introduce chaos until something breaks.
+A benchmark and adversarial testing platform for AI coding agents. Connect Cursor, Claude Code, Codex, or any agent in your terminal — the platform feeds requirements level by level, runs chaos tests, and generates a performance report.
 
 **Built by [Shubhransh Gupta](https://github.com/shubhransh-gupta)**
 
-## Tagline
+**Live demo (UI only):** https://shubhransh-gupta.github.io/ai-agent-crash-test/
 
-> Humanity's Got Talent. But for AI coding agents.
+---
 
-> We don't benchmark how AI writes code. We benchmark how long its code survives.
+## What It Does
 
-## Features
+1. Gives your AI agent a coding challenge (e.g. "Build a stopwatch")
+2. Progressively adds harder requirements across 7 levels
+3. Runs chaos tests after each level (kill, corruption, race conditions…)
+4. Scores your agent and produces a shareable performance report
 
-- **Progressive Adversarial Levels** — 7 escalating chaos levels from happy path to requirement mutation
-- **Crash Lab** — Real-time terminal feed showing agent activity and adversarial events
-- **Hallucination Detector** — Catches when agents claim things that don't exist
-- **Detailed Scorecard** — Correctness, robustness, architecture, recovery, security, testing, adaptability
-- **Failure Analysis** — What happened, why it failed, what the agent did vs. should have done
-- **Leaderboard** — Compare agents across challenges (demo data)
-- **Agent Comparison** — Head-to-head benchmark results
-- **Challenge Creator** — Define custom adversarial crash tests
-- **Demo Mode** — Full experience without backend infrastructure
-- **Shareable Reports** — Copy benchmark results for social sharing
+```
+Your Terminal (Cursor/Codex)  ←→  CLI Bridge  ←→  Crash Test API  ←→  Web Dashboard
+```
+
+---
 
 ## Quick Start
 
 ```bash
+git clone https://github.com/shubhransh-gupta/ai-agent-crash-test.git
+cd ai-agent-crash-test
 npm install
-npm run dev
-```
-
-Open [http://localhost:3000](http://localhost:3000) and click **Try Demo Crash Test**.
-
-## Deploy
-
-### GitHub Pages (Live Demo)
-
-**https://shubhransh-gupta.github.io/ai-agent-crash-test/**
-
-Pushes to `main` automatically deploy via GitHub Actions.
-
-### Local Production Build
-
-```bash
-npm run build
-npm start
-```
-
-### Vercel
-
-Works on Vercel or any Node.js host with standard Next.js deployment.
-
-## Demo Mode
-
-The entire platform works without a backend. Click **Crash Test An Agent** to run a simulated 7-level stopwatch challenge with realistic mock data including failures, recoveries, and hallucinations.
-
-## Real-Time Agent Testing
-
-Run the backend API to stream live crash tests via WebSocket:
-
-```bash
-npm install && cd backend && npm install && cd ..
+cd backend && npm install && cd ..
+npm run cli:build
 npm run dev:all
 ```
 
-Open live mode:
+Then open **http://localhost:3000/run/** and follow the Launch Pad wizard.
 
-```
-http://localhost:3000/crash-test/?live=true&challenge=stopwatch&agent=My+Agent
-```
+**Full setup instructions:** [setup.md](setup.md) · Web app: `/setup/` when running locally
 
-Optional GitHub repo:
+---
 
-```
-http://localhost:3000/crash-test/?live=true&challenge=stopwatch&repo=https://github.com/you/project
-```
+## Supported Agents
 
-See [docs/realtime-testing.md](docs/realtime-testing.md) for API reference and agent integration.
+Cursor · Claude Code · Codex · GitHub Copilot · Gemini · Custom
+
+---
+
+## Demo vs Real Testing
+
+| | GitHub Pages | Local (`npm run dev:all`) |
+|---|---|---|
+| UI + simulated demo | ✅ | ✅ |
+| Test your real agent | ❌ | ✅ |
+| Live monitor + report | ❌ | ✅ |
+
+GitHub Pages is static only. Real performance testing requires running locally — see [setup.md](setup.md).
+
+---
 
 ## Architecture
 
 ```
-Web Dashboard → Crash Test API → Isolated Sandbox → Evaluation Engine
-                                      │
-                              Chaos Engine Modules
-                              ├── RequirementMutation
-                              ├── ProcessKill
-                              ├── StateCorruption
-                              ├── NetworkFailure
-                              ├── RaceCondition
-                              └── ...
+Web Dashboard → Crash Test API → CLI Bridge → Your Agent
+                     │
+              Chaos Engine → Evaluation Engine → Report
 ```
 
-See [docs/architecture.md](docs/architecture.md) for full details.
+---
 
 ## Documentation
 
-- [Architecture](docs/architecture.md)
-- [Benchmark Format](docs/benchmark-format.md)
-- [Challenge Format](docs/challenge-format.md)
-- [Scoring Methodology](docs/scoring.md)
-- [Sandbox Requirements](docs/sandbox.md)
-- [Adding Custom Challenges](docs/challenge-format.md)
-- [Real-Time Testing](docs/realtime-testing.md)
+- **[Setup Guide](setup.md)** — install, configure, and run crash tests (also at `/setup/` on the web app)
+- [Real-Time Testing](docs/realtime-testing.md) — API reference
+- [Architecture](docs/architecture.md) — system design
+- [Scoring Methodology](docs/scoring.md) — how scores are calculated
+- [Challenge Format](docs/challenge-format.md) — create custom challenges
+
+---
 
 ## Tech Stack
 
-- **Next.js 15** — React framework with App Router
-- **TypeScript** — Type safety
-- **Tailwind CSS** — Dark cyberpunk UI
-- **Framer Motion** — Subtle animations
+Next.js 15 · Express + WebSocket · CLI bridge · TypeScript · Tailwind CSS
 
-## License
-
-MIT — see [LICENSE](LICENSE)
+---
 
 ## Author
 
-**Shubhransh Gupta**
+**Shubhransh Gupta** — [GitHub](https://github.com/shubhransh-gupta)
+
+---
+
+## License
+
+MIT

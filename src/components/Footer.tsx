@@ -37,7 +37,8 @@ export function Footer() {
             <h4 className="font-semibold text-sm mb-4 uppercase tracking-wider text-foreground/80">Resources</h4>
             <ul className="space-y-2 text-sm">
               <li><a href="https://github.com/shubhransh-gupta/ai-agent-crash-test" className="text-foreground/60 hover:text-neon-green transition-colors">GitHub</a></li>
-              <li><Link href="/how-it-works" className="text-foreground/60 hover:text-neon-green transition-colors">Documentation</Link></li>
+              <li><Link href="/setup/" className="text-foreground/60 hover:text-neon-green transition-colors">Setup Guide</Link></li>
+              <li><Link href="/how-it-works" className="text-foreground/60 hover:text-neon-green transition-colors">How It Works</Link></li>
               <li><span className="text-foreground/40">Privacy</span></li>
               <li><span className="text-foreground/40">Terms</span></li>
             </ul>

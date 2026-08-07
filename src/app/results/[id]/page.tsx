@@ -5,7 +5,7 @@ import { useParams } from "next/navigation";
 import Link from "next/link";
 import { Copy, Share2, Check } from "lucide-react";
 import { DEMO_REPORT } from "@/lib/mock-data";
-import { getCrashTestRun } from "@/lib/api-client";
+import { getCrashTestRun, getSession } from "@/lib/api-client";
 import { AnimatedCounter } from "@/components/AnimatedCounter";
 import { ScorecardRadar } from "@/components/ScorecardRadar";
 import { ProgressBar } from "@/components/ProgressBar";
@@ -23,20 +23,40 @@ export default function ResultsPage() {
 
   useEffect(() => {
     if (isDemo) return;
-    getCrashTestRun(runId)
-      .then((run) => {
+
+    const loadReport = async () => {
+      try {
+        const session = await getSession(runId);
         setReport({
           ...DEMO_REPORT,
-          id: run.id,
-          agent: { ...DEMO_REPORT.agent, name: run.agentName },
-          score: run.score ?? 0,
-          levelsSurvived: run.levelsSurvived ?? 0,
-          totalLevels: run.totalLevels,
-          verdict: run.verdict ?? "Test complete.",
+          id: session.id,
+          agent: { ...DEMO_REPORT.agent, name: session.agentName },
+          score: session.score ?? 0,
+          levelsSurvived: session.levelsSurvived ?? 0,
+          totalLevels: session.totalLevels,
+          verdict: session.verdict ?? "Test complete.",
         });
-      })
-      .catch(() => setReport(DEMO_REPORT))
-      .finally(() => setLoading(false));
+      } catch {
+        try {
+          const run = await getCrashTestRun(runId);
+          setReport({
+            ...DEMO_REPORT,
+            id: run.id,
+            agent: { ...DEMO_REPORT.agent, name: run.agentName },
+            score: run.score ?? 0,
+            levelsSurvived: run.levelsSurvived ?? 0,
+            totalLevels: run.totalLevels,
+            verdict: run.verdict ?? "Test complete.",
+          });
+        } catch {
+          setReport(DEMO_REPORT);
+        }
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    loadReport();
   }, [runId, isDemo]);
 
   if (loading || !report) {

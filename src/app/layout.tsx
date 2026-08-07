@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import { ApiStatusBanner } from "@/components/ApiStatusBanner";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -37,6 +38,7 @@ export default function RootLayout({
         <div className="relative min-h-screen bg-background bg-grid-pattern bg-grid">
           <div className="absolute inset-0 bg-gradient-to-b from-background via-transparent to-background pointer-events-none" />
           <Navbar />
+          <ApiStatusBanner />
           <main className="relative z-10 pt-20">{children}</main>
           <Footer />
         </div>

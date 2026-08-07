@@ -1,0 +1,20 @@
+{
+  "name": "ai-crash-test-cli",
+  "version": "1.0.0",
+  "description": "CLI bridge to connect your AI coding agent to AI Agent Crash Test",
+  "author": "Shubhransh Gupta",
+  "bin": {
+    "ai-crash-test": "./dist/index.js",
+    "crash-test": "./dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsx src/index.ts"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.0"
+  }
+}

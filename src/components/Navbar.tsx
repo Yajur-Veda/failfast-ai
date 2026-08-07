@@ -6,10 +6,12 @@ import { Menu, X, Zap } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const NAV_LINKS = [
-  { href: "/challenges", label: "Challenges" },
+  { href: "/run/", label: "Launch Pad" },
+  { href: "/challenges/", label: "Challenges" },
   { href: "/leaderboard", label: "Leaderboard" },
   { href: "/compare", label: "Compare" },
   { href: "/create", label: "Create Challenge" },
+  { href: "/setup/", label: "Setup" },
   { href: "/how-it-works", label: "How It Works" },
 ];
 
@@ -50,7 +52,7 @@ export function Navbar() {
         </div>
 
         <div className="flex items-center gap-3">
-          <Link href="/crash-test/?demo=true" className="btn-primary text-sm py-2 px-4 hidden sm:inline-flex">
+          <Link href="/run/" className="btn-primary text-sm py-2 px-4 hidden sm:inline-flex">
             Run Crash Test →
           </Link>
           <button
@@ -77,7 +79,7 @@ export function Navbar() {
               </Link>
             ))}
             <Link
-              href="/crash-test/?demo=true"
+              href="/run/"
               className="block btn-primary text-sm py-2 mt-3 text-center"
               onClick={() => setOpen(false)}
             >

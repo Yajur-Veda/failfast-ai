@@ -18,13 +18,9 @@ export default function CreateChallengePage() {
   const router = useRouter();
 
   const startLiveTest = () => {
-    const params = new URLSearchParams({
-      live: "true",
-      challenge: "stopwatch",
-      agent: agentName,
-    });
-    if (repoUrl) params.set("repo", repoUrl);
-    router.push(`/crash-test/?${params.toString()}`);
+    const params = new URLSearchParams({ challenge: "stopwatch" });
+    if (agentName) params.set("agent", agentName);
+    router.push(`/run/?${params.toString()}`);
   };
 
   const updateLevel = (index: number, value: string) => {
@@ -191,7 +187,7 @@ LEVEL 6: Change the API contract.`}</pre>
           <div className="text-center text-muted text-xs font-mono">— or —</div>
           <button type="button" className="btn-secondary w-full">Upload Project</button>
           <button type="button" onClick={startLiveTest} className="btn-primary w-full">
-            Connect Agent & Run Live Test
+            Open Launch Pad →
           </button>
           <p className="text-xs text-muted font-mono text-center">
             Requires API running: npm run dev:all

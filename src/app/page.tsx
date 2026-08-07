@@ -61,18 +61,26 @@ export default function HomePage() {
                 We&apos;ll keep changing the rules until something breaks.
               </p>
 
-              <div className="flex flex-col sm:flex-row gap-4 mb-6">
-                <Link href="/crash-test/?demo=true" className="btn-primary text-base">
-                  💀 Crash Test An Agent
+              <div className="flex flex-col sm:flex-row gap-4 mb-4">
+                <Link href="/run/" className="btn-primary text-base">
+                  💀 Crash Test Your Agent
                 </Link>
-                <Link href="/leaderboard" className="btn-secondary text-base">
-                  View Leaderboard
+                <Link href="/crash-test/?demo=true" className="btn-secondary text-base">
+                  Watch Demo
                 </Link>
               </div>
 
-              <p className="text-xs text-muted/70 font-mono">
-                Benchmark Claude Code, Cursor, Codex, Copilot, Gemini and your own agents.
+              <p className="text-xs text-muted/70 font-mono mb-6">
+                Connect Cursor, Claude Code, Codex, Copilot, or Gemini via CLI.
               </p>
+
+              <div className="glass-panel p-4 border-neon-cyan/20 text-sm font-mono space-y-1.5">
+                <p className="text-neon-cyan text-xs mb-2">QUICK START</p>
+                <p className="text-muted"><span className="text-foreground">1.</span> <Link href="/setup/" className="text-neon-green hover:underline">Follow setup guide</Link> → npm run dev:all</p>
+                <p className="text-muted"><span className="text-foreground">2.</span> Open Launch Pad → pick agent + challenge</p>
+                <p className="text-muted"><span className="text-foreground">3.</span> Run CLI in your project terminal</p>
+                <p className="text-muted"><span className="text-foreground">4.</span> Paste requirements into Cursor/Codex</p>
+              </div>
             </motion.div>
 
             <motion.div
@@ -155,9 +163,12 @@ export default function HomePage() {
                   <p className="text-neon-yellow">YOUR AGENT — NOT TESTED YET</p>
                 </div>
               </div>
-              <div className="flex justify-center md:justify-end">
-                <Link href="/crash-test/?challenge=chat&demo=true" className="btn-primary">
-                  Enter The Crash Test
+              <div className="flex justify-center md:justify-end gap-3">
+                <Link href="/run/?challenge=chat" className="btn-primary">
+                  Test Your Agent
+                </Link>
+                <Link href="/crash-test/?challenge=chat&demo=true" className="btn-secondary">
+                  Watch Demo
                 </Link>
               </div>
             </div>
@@ -210,10 +221,12 @@ export default function HomePage() {
       {/* CTA */}
       <section className="py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center">
-          <Link href="/crash-test/?demo=true" className="btn-primary text-lg px-8 py-4">
-            💀 Try Demo Crash Test
+          <Link href="/run/" className="btn-primary text-lg px-8 py-4">
+            💀 Crash Test Your Agent
           </Link>
-          <p className="text-muted text-xs font-mono mt-4">No backend required. Full demo experience.</p>
+          <Link href="/crash-test/?demo=true" className="btn-ghost text-sm mt-4 inline-block">
+            or watch the demo first →
+          </Link>
         </div>
       </section>
     </>
