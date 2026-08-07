@@ -11,7 +11,7 @@ export function Footer() {
               <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-neon-green/10 border border-neon-green/30">
                 <Zap className="h-4 w-4 text-neon-green" />
               </div>
-              <span className="font-bold text-foreground">AI Agent Crash Test</span>
+              <span className="font-bold text-foreground">FailFast AI</span>
             </div>
             <p className="text-foreground/70 text-sm max-w-md leading-relaxed">
               Don&apos;t benchmark the demo.
@@ -24,9 +24,9 @@ export function Footer() {
           </div>
 
           <div>
-            <h4 className="font-semibold text-sm mb-4 uppercase tracking-wider text-foreground/80">Online Mode</h4>
+            <h4 className="font-semibold text-sm mb-4 uppercase tracking-wider text-foreground/80">Analyse Mode</h4>
             <ul className="space-y-2 text-sm">
-              <li><Link href="/online/" className="text-foreground/60 hover:text-neon-cyan transition-colors">Online Hub</Link></li>
+              <li><Link href="/analyse/" className="text-foreground/60 hover:text-neon-cyan transition-colors">Analyse Hub</Link></li>
               <li><Link href="/challenges/" className="text-foreground/60 hover:text-neon-cyan transition-colors">Challenges</Link></li>
               <li><Link href="/leaderboard/" className="text-foreground/60 hover:text-neon-cyan transition-colors">Leaderboard</Link></li>
               <li><Link href="/compare/" className="text-foreground/60 hover:text-neon-cyan transition-colors">Compare</Link></li>
@@ -46,7 +46,7 @@ export function Footer() {
           <div>
             <h4 className="font-semibold text-sm mb-4 uppercase tracking-wider text-foreground/80">Resources</h4>
             <ul className="space-y-2 text-sm">
-              <li><a href="https://github.com/shubhransh-gupta/ai-agent-crash-test" className="text-foreground/60 hover:text-neon-green transition-colors">GitHub</a></li>
+              <li><a href="https://github.com/shubhransh-gupta/failfast-ai" className="text-foreground/60 hover:text-neon-green transition-colors">GitHub</a></li>
               <li><Link href="/how-it-works/" className="text-foreground/60 hover:text-neon-green transition-colors">How It Works</Link></li>
               <li><span className="text-foreground/40">Privacy</span></li>
               <li><span className="text-foreground/40">Terms</span></li>

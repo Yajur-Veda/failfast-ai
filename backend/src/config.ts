@@ -11,5 +11,5 @@ export const config = {
     networkEnabled: process.env.SANDBOX_NETWORK_ENABLED === "true",
   } satisfies SandboxConfig,
   dockerEnabled: process.env.DOCKER_ENABLED !== "false",
-  sandboxImage: process.env.SANDBOX_IMAGE || "ai-crash-test-sandbox:latest",
+  sandboxImage: process.env.SANDBOX_IMAGE || "failfast-ai-sandbox:latest",
 };

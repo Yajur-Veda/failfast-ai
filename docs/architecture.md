@@ -1,8 +1,10 @@
 # Architecture
 
+**FailFast.ai — AI Agent Crash Test**
+
 ## Overview
 
-AI Agent Crash Test is designed as a three-tier system with strict isolation between the web dashboard and agent execution.
+FailFast.ai is designed as a three-tier system with strict isolation between the web dashboard and agent execution.
 
 ```
                  ┌─────────────────────┐
@@ -11,7 +13,7 @@ AI Agent Crash Test is designed as a three-tier system with strict isolation bet
                             │
                             ▼
                  ┌─────────────────────┐
-                 │   Crash Test API    │  ← Future backend
+                 │   FailFast API    │  ← Future backend
                  └──────────┬──────────┘
                             │
                             ▼
@@ -30,9 +32,11 @@ AI Agent Crash Test is designed as a three-tier system with strict isolation bet
                  └─────────────────────┘
 ```
 
-## Current State (Demo Mode)
+## Current State (Analyse Mode)
 
-The web dashboard runs entirely client-side with mock data. No agent code is executed. This allows immediate deployment to Vercel or GitHub Pages without infrastructure.
+The web dashboard runs entirely client-side with mock data in **Analyse Mode**. No agent code is executed. This allows immediate deployment to GitHub Pages without infrastructure.
+
+**Live Mode** adds the backend API, CLI bridge, and real agent testing when run locally with `npm run dev:all`.
 
 ## Future Backend Integration
 

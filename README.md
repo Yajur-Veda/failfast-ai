@@ -1,4 +1,4 @@
-# AI Agent Crash Test
+# FailFast.ai — AI Agent Crash Test
 
 > **Don't ask an AI coding agent if it can code. Try to break its code.**
 
@@ -6,7 +6,22 @@ A benchmark and adversarial testing platform for AI coding agents. Connect Curso
 
 **Built by [Shubhransh Gupta](https://github.com/shubhransh-gupta)**
 
-**Live demo (UI only):** https://shubhransh-gupta.github.io/ai-agent-crash-test/
+**Analyse Mode (hosted):** https://shubhransh-gupta.github.io/failfast-ai/
+
+---
+
+## Two Modes
+
+| | **Analyse Mode** | **Live Mode** |
+|---|---|---|
+| Where | GitHub Pages or local UI without API | Local install (`npm run dev:all`) |
+| Purpose | Explore UI, watch simulated demos, sample data | Benchmark your real agent via CLI |
+| Connect your agent | ❌ | ✅ |
+| Live monitor + report | ❌ | ✅ |
+
+**Analyse Mode** is static — mock crash tests and sample leaderboard data, no setup required.
+
+**Live Mode** runs on your machine — CLI bridge, chaos tests on your code, real performance reports.
 
 ---
 
@@ -18,16 +33,16 @@ A benchmark and adversarial testing platform for AI coding agents. Connect Curso
 4. Scores your agent and produces a shareable performance report
 
 ```
-Your Terminal (Cursor/Codex)  ←→  CLI Bridge  ←→  Crash Test API  ←→  Web Dashboard
+Your Terminal (Cursor/Codex)  ←→  CLI Bridge  ←→  FailFast API  ←→  Web Dashboard
 ```
 
 ---
 
-## Quick Start
+## Quick Start (Live Mode)
 
 ```bash
-git clone https://github.com/shubhransh-gupta/ai-agent-crash-test.git
-cd ai-agent-crash-test
+git clone https://github.com/shubhransh-gupta/failfast-ai.git
+cd failfast-ai
 npm install
 cd backend && npm install && cd ..
 npm run cli:build
@@ -38,6 +53,8 @@ Then open **http://localhost:3000/run/** and follow the Launch Pad wizard.
 
 **Full setup instructions:** [setup.md](setup.md) · Web app: `/setup/` when running locally
 
+**Try Analyse Mode without setup:** open the [hosted site](https://shubhransh-gupta.github.io/failfast-ai/) or run `npm run dev` and click **Watch Demo**.
+
 ---
 
 ## Supported Agents
@@ -46,22 +63,10 @@ Cursor · Claude Code · Codex · GitHub Copilot · Gemini · Custom
 
 ---
 
-## Demo vs Real Testing
-
-| | GitHub Pages | Local (`npm run dev:all`) |
-|---|---|---|
-| UI + simulated demo | ✅ | ✅ |
-| Test your real agent | ❌ | ✅ |
-| Live monitor + report | ❌ | ✅ |
-
-GitHub Pages is static only. Real performance testing requires running locally — see [setup.md](setup.md).
-
----
-
 ## Architecture
 
 ```
-Web Dashboard → Crash Test API → CLI Bridge → Your Agent
+Web Dashboard → FailFast API → CLI Bridge → Your Agent
                      │
               Chaos Engine → Evaluation Engine → Report
 ```

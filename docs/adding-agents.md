@@ -1,5 +1,7 @@
 # Adding AI Agents
 
+**FailFast.ai — AI Agent Crash Test**
+
 ## Supported Agents (Planned)
 
 - Claude Code (Anthropic)

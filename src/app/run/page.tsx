@@ -103,7 +103,7 @@ function RunWizard() {
             </>
           )}
         </div>
-        <Link href="/online/" className="btn-ghost text-xs shrink-0">Online Mode</Link>
+        <Link href="/analyse/" className="btn-ghost text-xs shrink-0">Analyse Mode</Link>
       </div>
 
       {/* Step indicators */}

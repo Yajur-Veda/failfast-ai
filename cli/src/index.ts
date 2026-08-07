@@ -51,7 +51,7 @@ async function prompt(question: string): Promise<string> {
 }
 
 async function connectCommand(sessionId: string, api: string) {
-  banner("AI AGENT CRASH TEST — CLI");
+  banner("FAILFAST AI — CLI");
 
   console.log(`  Session:  ${sessionId}`);
   console.log(`  API:      ${api}\n`);
@@ -173,10 +173,10 @@ async function main() {
 
   if (values.help || positionals[0] === "help") {
     console.log(`
-AI Agent Crash Test CLI — by Shubhransh Gupta
+FailFast AI CLI — by Shubhransh Gupta
 
 Usage:
-  npx ai-crash-test connect --session <id> [--api http://localhost:4000]
+  npx failfast-ai connect --session <id> [--api http://localhost:4000]
 
 Commands:
   connect    Connect CLI bridge to an active crash test session
@@ -192,7 +192,7 @@ Get a session ID from the web Launch Pad at /run
     const sessionId = values.session;
     if (!sessionId) {
       console.error("Error: --session <id> is required");
-      console.error("Get a session ID from https://shubhransh-gupta.github.io/ai-agent-crash-test/run/");
+      console.error("Get a session ID from https://shubhransh-gupta.github.io/failfast-ai/run/");
       process.exit(1);
     }
     await connectCommand(sessionId, values.api!);

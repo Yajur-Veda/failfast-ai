@@ -9,7 +9,7 @@ services:
       - PORT=4000
       - CORS_ORIGIN=http://localhost:3000
       - DOCKER_ENABLED=true
-      - SANDBOX_IMAGE=ai-crash-test-sandbox:latest
+      - SANDBOX_IMAGE=failfast-ai-sandbox:latest
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
       - ./backend/.sandboxes:/app/.sandboxes
@@ -20,7 +20,7 @@ services:
     build:
       context: ./backend
       dockerfile: Dockerfile.sandbox
-    image: ai-crash-test-sandbox:latest
+    image: failfast-ai-sandbox:latest
     command: ["true"]
 
   web:

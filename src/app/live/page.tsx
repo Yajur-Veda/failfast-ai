@@ -13,8 +13,8 @@ const LIVE_STEPS = [
     num: 1,
     title: "Install locally",
     description: "Clone the repo and install dependencies on your machine.",
-    code: `git clone https://github.com/shubhransh-gupta/ai-agent-crash-test.git
-cd ai-agent-crash-test
+    code: `git clone https://github.com/shubhransh-gupta/failfast-ai.git
+cd failfast-ai
 npm install
 cd backend && npm install && cd ..
 npm run cli:build`,
@@ -32,7 +32,7 @@ npm run cli:build`,
     title: "Verify Live Mode is active",
     description: "Refresh this page — the banner should switch to LIVE MODE (green).",
     code: "curl http://localhost:4000/api/health",
-    note: 'Expected: {"status":"ok","service":"ai-agent-crash-test-api"}',
+    note: 'Expected: {"status":"ok","service":"failfast-ai-api"}',
   },
   {
     num: 4,
@@ -45,7 +45,7 @@ npm run cli:build`,
     title: "Connect CLI in your project",
     description: "Run the CLI command from Launch Pad in your project terminal.",
     code: `cd ~/my-crash-test-project
-node cli/dist/index.js connect --session <SESSION_ID> --api http://localhost:4000`,
+npx failfast-ai connect --session <SESSION_ID> --api http://localhost:4000`,
   },
   {
     num: 6,
@@ -75,7 +75,7 @@ export default function LiveModePage() {
         </p>
       </div>
 
-      {mode === "online" && (
+      {mode === "analyse" && (
         <div className="glass-panel p-6 mb-10 border-neon-yellow/30">
           <div className="flex items-start gap-3">
             <Download className="w-5 h-5 text-neon-yellow shrink-0 mt-0.5" />
@@ -95,8 +95,8 @@ export default function LiveModePage() {
                 <button onClick={handleRecheck} disabled={rechecking} className="btn-secondary text-sm">
                   {rechecking ? "Checking..." : "Recheck API"}
                 </button>
-                <Link href="/online/" className="btn-ghost text-sm">
-                  Back to Online Mode
+                <Link href="/analyse/" className="btn-ghost text-sm">
+                  Back to Analyse Mode
                 </Link>
               </div>
             </div>
@@ -122,13 +122,13 @@ export default function LiveModePage() {
       )}
 
       <div className="mb-6">
-        <h2 className="text-xl font-bold mb-2">Live Mode vs Online Mode</h2>
+        <h2 className="text-xl font-bold mb-2">Live Mode vs Analyse Mode</h2>
         <div className="glass-panel overflow-hidden">
           <table className="w-full text-sm">
             <thead>
               <tr className="border-b border-border text-left">
                 <th className="p-3 font-mono text-xs text-muted">Feature</th>
-                <th className="p-3 font-mono text-xs text-neon-cyan text-center">Online</th>
+                <th className="p-3 font-mono text-xs text-neon-cyan text-center">Analyse</th>
                 <th className="p-3 font-mono text-xs text-neon-green text-center">Live</th>
               </tr>
             </thead>
@@ -142,10 +142,10 @@ export default function LiveModePage() {
                 ["Real chaos tests", false, true],
                 ["Create custom challenges", false, true],
                 ["Real performance report", false, true],
-              ].map(([feature, online, live]) => (
+              ].map(([feature, analyse, live]) => (
                 <tr key={feature as string} className="border-b border-border/50 last:border-0">
                   <td className="p-3">{feature as string}</td>
-                  <td className="p-3 text-center">{online ? "✓" : "—"}</td>
+                  <td className="p-3 text-center">{analyse ? "✓" : "—"}</td>
                   <td className="p-3 text-center">{live ? "✓" : "—"}</td>
                 </tr>
               ))}
@@ -181,7 +181,7 @@ export default function LiveModePage() {
               {step.action && (
                 <Link
                   href={step.action.href}
-                  className={cn("btn-primary text-sm inline-flex", mode === "online" && step.num >= 4 && "pointer-events-none opacity-50")}
+                  className={cn("btn-primary text-sm inline-flex", mode === "analyse" && step.num >= 4 && "pointer-events-none opacity-50")}
                 >
                   {step.action.label}
                 </Link>
@@ -204,7 +204,7 @@ export default function LiveModePage() {
           ) : (
             <>
               <Link href="/setup/" className="btn-primary">Read Setup Guide</Link>
-              <Link href="/online/" className="btn-secondary">Explore Online Mode</Link>
+              <Link href="/analyse/" className="btn-secondary">Explore Analyse Mode</Link>
             </>
           )}
         </div>

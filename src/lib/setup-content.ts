@@ -22,8 +22,8 @@ export const PREREQUISITES = [
 export const INSTALL_STEPS = [
   {
     title: "Clone the repository",
-    code: `git clone https://github.com/shubhransh-gupta/ai-agent-crash-test.git
-cd ai-agent-crash-test`,
+    code: `git clone https://github.com/shubhransh-gupta/failfast-ai.git
+cd failfast-ai`,
   },
   {
     title: "Install frontend dependencies",
@@ -37,7 +37,7 @@ cd ..`,
   },
   {
     title: "Build the CLI bridge",
-    description: "Connects your terminal agent to the crash test platform. Compiles to cli/dist/index.js.",
+    description: "Connects your terminal agent to FailFast AI. Compiles to cli/dist/index.js.",
     code: "npm run cli:build",
   },
   {
@@ -59,18 +59,18 @@ export const FIRST_TIME_STEPS = [
     description: "Keep this terminal running.",
     code: "npm run dev:all",
     output: `[web]  ▲ Next.js — Local: http://localhost:3000
-[api]  AI AGENT CRASH TEST — API SERVER
+[api]  FAILFAST AI — API SERVER
        HTTP:  http://localhost:4000/api
        WS:    ws://localhost:4000/ws?runId=<id>`,
   },
   {
     title: "Verify the API is online",
     code: "curl http://localhost:4000/api/health",
-    output: '{"status":"ok","service":"ai-agent-crash-test-api"}',
+    output: '{"status":"ok","service":"failfast-ai-api"}',
   },
   {
     title: "Open the Launch Pad",
-    description: 'You should see: "Crash Test API online — ready for live agent testing"',
+    description: 'You should see: "FailFast API online — ready for live agent testing"',
     code: "http://localhost:3000/run/",
     isUrl: true,
   },
@@ -92,7 +92,7 @@ export const RUN_TEST_STEPS = [
   {
     title: "Connect the CLI bridge (Terminal 2)",
     code: `cd ~/my-crash-test-project
-node /path/to/ai-agent-crash-test/cli/dist/index.js connect \\
+node /path/to/failfast-ai/cli/dist/index.js connect \\
   --session <SESSION_ID> \\
   --api http://localhost:4000`,
     items: [
@@ -281,6 +281,6 @@ export const TROUBLESHOOTING = [
 
 export const QUICK_REF = `Terminal 1 (repo root):     npm run dev:all
 Browser:                    http://localhost:3000/run/
-Terminal 2 (project):       node cli/dist/index.js connect --session <ID> --api http://localhost:4000
+Terminal 2 (project):       npx failfast-ai connect --session <ID> --api http://localhost:4000
 Monitor:                    http://localhost:3000/monitor/?session=<ID>
 Report:                     http://localhost:3000/results/<ID>/`;

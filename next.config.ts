@@ -1,6 +1,6 @@
 import type { NextConfig } from "next";
 
-const repoName = "ai-agent-crash-test";
+const repoName = "failfast-ai";
 const isGithubPages = process.env.GITHUB_PAGES === "true";
 
 const nextConfig: NextConfig = {

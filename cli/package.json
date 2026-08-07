@@ -1,11 +1,11 @@
 {
-  "name": "ai-crash-test-cli",
+  "name": "failfast-ai-cli",
   "version": "1.0.0",
-  "description": "CLI bridge to connect your AI coding agent to AI Agent Crash Test",
+  "description": "CLI bridge to connect your AI coding agent to FailFast AI",
   "author": "Shubhransh Gupta",
   "bin": {
-    "ai-crash-test": "./dist/index.js",
-    "crash-test": "./dist/index.js"
+    "failfast-ai": "./dist/index.js",
+    "failfast": "./dist/index.js"
   },
   "scripts": {
     "build": "tsc",

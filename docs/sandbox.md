@@ -1,8 +1,10 @@
 # Sandbox Requirements
 
+**FailFast.ai — AI Agent Crash Test**
+
 ## Isolation Principles
 
-AI Agent Crash Test **never executes arbitrary submitted code on the main web server**. All agent code runs in isolated sandboxes.
+FailFast.ai **never executes arbitrary submitted code on the main web server**. All agent code runs in isolated sandboxes.
 
 ## Container Requirements
 

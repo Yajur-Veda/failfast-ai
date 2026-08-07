@@ -36,10 +36,10 @@ export function LiveCrashTestView({
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
       <div className="mb-8">
         <div className="flex items-center gap-2 mb-2">
-          <span className="badge border-neon-red/30 text-neon-red">CRASH LAB</span>
+          <span className="badge border-neon-red/30 text-neon-red">FAILFAST LAB</span>
           <span className="badge border-neon-cyan/30 text-neon-cyan">Live Mode</span>
         </div>
-        <h1 className="text-2xl sm:text-3xl font-bold font-mono tracking-tight">AI AGENT CRASH LAB</h1>
+        <h1 className="text-2xl sm:text-3xl font-bold font-mono tracking-tight">FAILFAST LAB</h1>
       </div>
 
       {error && (

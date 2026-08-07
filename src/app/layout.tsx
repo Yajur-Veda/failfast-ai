@@ -16,12 +16,12 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "AI Agent Crash Test — How long can your AI agent survive?",
+  title: "FailFast AI — How long can your AI agent survive?",
   description:
     "Benchmark and adversarial testing platform for AI coding agents. Don't ask if it can code — try to break its code.",
   authors: [{ name: "Shubhransh Gupta" }],
   openGraph: {
-    title: "AI Agent Crash Test",
+    title: "FailFast AI",
     description: "We don't benchmark how AI writes code. We benchmark how long its code survives.",
     type: "website",
   },

@@ -31,7 +31,7 @@ export function generateShareText(report: {
   scorecard: { recovery: number };
   verdict: string;
 }): string {
-  return `AI AGENT CRASH TEST
+  return `FAILFAST AI
 
 ${report.agent.name}
 ${report.challenge.name} Challenge
@@ -52,5 +52,5 @@ VERDICT
 "${report.verdict}"
 
 — Built by Shubhransh Gupta
-https://shubhransh-gupta.github.io/ai-agent-crash-test`;
+https://shubhransh-gupta.github.io/failfast-ai`;
 }

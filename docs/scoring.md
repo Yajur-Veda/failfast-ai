@@ -1,5 +1,7 @@
 # Scoring Methodology
 
+**FailFast.ai — AI Agent Crash Test**
+
 ## Composite Score (0-100)
 
 The final score is a weighted composite of seven categories:

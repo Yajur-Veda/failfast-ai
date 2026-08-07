@@ -34,7 +34,7 @@ wss.on("connection", (ws, req) => {
 server.listen(config.port, config.host, () => {
   console.log(`
 ╔══════════════════════════════════════════╗
-║     AI AGENT CRASH TEST — API SERVER     ║
+║        FAILFAST AI — API SERVER          ║
 ╠══════════════════════════════════════════╣
 ║  HTTP:  http://localhost:${config.port}/api
 ║  WS:    ws://localhost:${config.port}/ws?runId=<id>

@@ -69,8 +69,8 @@ export const SETUP_STEPS = [
   {
     step: 3,
     title: "Connect the CLI bridge",
-    command: "node cli/dist/index.js connect --session <ID>",
-    description: "Run in your project terminal — bridges your agent to the crash lab",
+    command: "npx failfast-ai connect --session <ID>",
+    description: "Run in your project terminal — bridges your agent to FailFast AI",
   },
   {
     step: 4,

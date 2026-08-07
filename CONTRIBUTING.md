@@ -1,11 +1,11 @@
-# Contributing to AI Agent Crash Test
+# Contributing to FailFast.ai
 
-Thank you for your interest in contributing! This project is maintained by **Shubhransh Gupta**.
+Thank you for your interest in contributing to **FailFast.ai — AI Agent Crash Test**! This project is maintained by **Shubhransh Gupta**.
 
 ## Getting Started
 
 1. Fork the repository
-2. Clone your fork: `git clone https://github.com/YOUR_USERNAME/ai-agent-crash-test.git`
+2. Clone your fork: `git clone https://github.com/YOUR_USERNAME/failfast-ai.git`
 3. Install dependencies: `npm install`
 4. Start the dev server: `npm run dev`
 5. Create a feature branch: `git checkout -b feature/your-feature`

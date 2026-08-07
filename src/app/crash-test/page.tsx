@@ -21,7 +21,7 @@ const LiveCrashTestView = dynamic(
   {
     ssr: false,
     loading: () => (
-      <div className="p-12 text-center font-mono text-muted">Connecting to crash lab API...</div>
+      <div className="p-12 text-center font-mono text-muted">Connecting to FailFast API...</div>
     ),
   }
 );
@@ -174,17 +174,17 @@ function CrashTestLayout({
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
       <div className="mb-8">
         <div className="flex items-center gap-2 mb-2">
-          <span className="badge border-neon-red/30 text-neon-red">CRASH LAB</span>
+          <span className="badge border-neon-red/30 text-neon-red">FAILFAST LAB</span>
           <span className={cn("badge", mode === "live" ? "border-neon-cyan/30 text-neon-cyan" : "")}>
             {mode === "live" ? "Live Mode" : "Demo Mode"}
           </span>
         </div>
-        <h1 className="text-2xl sm:text-3xl font-bold font-mono tracking-tight">AI AGENT CRASH LAB</h1>
+        <h1 className="text-2xl sm:text-3xl font-bold font-mono tracking-tight">FAILFAST LAB</h1>
       </div>
 
       {mode === "demo" && phase === "setup" && (
         <div className="glass-panel p-5 mb-6 border-neon-cyan/30">
-          <p className="text-sm font-semibold mb-1 text-neon-cyan">Online Mode · Simulated Demo</p>
+          <p className="text-sm font-semibold mb-1 text-neon-cyan">Analyse Mode · Simulated Demo</p>
           <p className="text-xs text-muted font-mono mb-3">
             This is mock data — not your real agent. To benchmark Cursor, Codex, or Claude Code locally:
           </p>
@@ -348,7 +348,7 @@ function ActivityLine({ step, status }: { step: string; status: "pending" | "run
 
 export default function CrashTestPage() {
   return (
-    <Suspense fallback={<div className="p-12 text-center font-mono text-muted">Initializing crash lab...</div>}>
+    <Suspense fallback={<div className="p-12 text-center font-mono text-muted">Initializing FailFast lab...</div>}>
       <CrashTestContent />
     </Suspense>
   );

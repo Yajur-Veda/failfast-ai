@@ -30,19 +30,22 @@ export default function HomePage() {
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
+              <div className="badge mb-6 border-neon-green/30 text-neon-green font-mono">
+                FailFast AI
+              </div>
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-tight mb-6">
                 How long can your{" "}
                 <span className="text-gradient">AI agent survive?</span>
               </h1>
 
               <p className="text-lg text-muted leading-relaxed mb-8">
-                Explore mock demos online, or benchmark your real agent locally.
+                Explore mock demos in Analyse mode, or benchmark your real agent locally in Live mode.
               </p>
 
               {/* Mode selector */}
               <div className="grid sm:grid-cols-2 gap-3 mb-8 max-w-lg">
-                <Link href="/online/" className="group rounded-xl border border-border bg-surface/50 p-5 hover:border-neon-cyan/40 transition-all">
-                  <p className="text-xs font-mono text-neon-cyan mb-1">Online</p>
+                <Link href="/analyse/" className="group rounded-xl border border-border bg-surface/50 p-5 hover:border-neon-cyan/40 transition-all">
+                  <p className="text-xs font-mono text-neon-cyan mb-1">Analyse</p>
                   <p className="font-semibold mb-1 group-hover:text-neon-cyan transition-colors">Explore & demo</p>
                   <p className="text-xs text-muted">Mock crash tests & sample data</p>
                 </Link>
@@ -57,8 +60,8 @@ export default function HomePage() {
                 {mode === "live" ? (
                   <Link href="/run/" className="btn-primary text-base">Launch Pad →</Link>
                 ) : (
-                  <Link href="/online/" className="btn-primary text-base">
-                    <Play className="w-4 h-4" /> Explore Online Mode
+                  <Link href="/analyse/" className="btn-primary text-base">
+                    <Play className="w-4 h-4" /> Explore Analyse Mode
                   </Link>
                 )}
                 <Link href="/live/" className="btn-secondary text-base">Live Mode Setup</Link>
@@ -107,7 +110,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Daily Challenge - Online demo only */}
+      {/* Daily Challenge - Analyse demo only */}
       <section className="py-16 border-y border-border">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="glass-panel p-8 md:p-10 border-neon-orange/20 relative overflow-hidden">
@@ -115,7 +118,7 @@ export default function HomePage() {
               <div>
                 <div className="flex items-center gap-2 mb-4">
                   <Flame className="w-5 h-5 text-neon-orange" />
-                  <span className="font-mono text-sm text-neon-orange uppercase tracking-wider">Online Mode · Demo</span>
+                  <span className="font-mono text-sm text-neon-orange uppercase tracking-wider">Analyse Mode · Demo</span>
                 </div>
                 <h3 className="text-2xl font-bold mb-3">Sample challenge: Build a chat application.</h3>
                 <p className="text-muted text-sm mb-4">Simulated crash test with mock agent data.</p>
@@ -134,7 +137,7 @@ export default function HomePage() {
           <div className="flex items-end justify-between mb-10">
             <div>
               <h2 className="section-heading mb-2">Challenge Library</h2>
-              <p className="text-muted">Online: watch demos · Live: test your agent</p>
+              <p className="text-muted">Analyse: watch demos · Live: test your agent</p>
             </div>
             <Link href="/challenges/" className="btn-ghost text-sm hidden sm:inline-flex">View All <ArrowRight className="w-4 h-4" /></Link>
           </div>
@@ -150,9 +153,9 @@ export default function HomePage() {
           <div className="grid md:grid-cols-2 gap-6">
             <div className="glass-panel p-8 text-center border-neon-cyan/20">
               <Globe className="w-8 h-8 text-neon-cyan mx-auto mb-4" />
-              <h3 className="font-bold mb-2">Online Mode</h3>
+              <h3 className="font-bold mb-2">Analyse Mode</h3>
               <p className="text-muted text-sm mb-4">Explore challenges and mock results — no setup required.</p>
-              <Link href="/online/" className="btn-secondary">Explore Online Mode</Link>
+              <Link href="/analyse/" className="btn-secondary">Explore Analyse Mode</Link>
             </div>
             <div className="glass-panel p-8 text-center border-neon-green/20">
               <Terminal className="w-8 h-8 text-neon-green mx-auto mb-4" />

@@ -98,7 +98,7 @@ function MonitorContent() {
     };
   }, [sessionId, handleWsMessage]);
 
-  const cliCommand = `node cli/dist/index.js connect --session ${sessionId} --api http://localhost:4000`;
+  const cliCommand = `npx failfast-ai connect --session ${sessionId} --api http://localhost:4000`;
 
   if (error) {
     return (

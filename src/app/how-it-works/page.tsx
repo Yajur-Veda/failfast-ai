@@ -77,7 +77,7 @@ export default function HowItWorksPage() {
       <div className="mb-12 text-center">
         <h1 className="section-heading mb-4">How It Works</h1>
         <p className="text-muted max-w-2xl mx-auto">
-          AI Agent Crash Test progressively breaks your agent&apos;s code to measure
+          FailFast AI progressively breaks your agent&apos;s code to measure
           real-world resilience — not demo-path correctness.
         </p>
       </div>
@@ -100,7 +100,7 @@ export default function HowItWorksPage() {
         <ol className="space-y-3 font-mono text-sm text-muted mb-6">
           <li><span className="text-neon-cyan">1.</span> Clone repo → <code className="text-neon-green">npm run dev:all</code></li>
           <li><span className="text-neon-cyan">2.</span> Open <Link href="/run/" className="text-neon-green hover:underline">Launch Pad</Link> → pick agent + challenge</li>
-          <li><span className="text-neon-cyan">3.</span> Run CLI in your project: <code className="text-neon-green">node cli/dist/index.js connect --session &lt;id&gt;</code></li>
+          <li><span className="text-neon-cyan">3.</span> Run CLI in your project: <code className="text-neon-green">npx failfast-ai connect --session &lt;id&gt;</code></li>
           <li><span className="text-neon-cyan">4.</span> Paste each level requirement into Cursor/Codex → press ENTER when done</li>
           <li><span className="text-neon-cyan">5.</span> Watch live monitor + get your report</li>
         </ol>
@@ -147,7 +147,7 @@ export default function HowItWorksPage() {
                             │
                             ▼
                  ┌─────────────────────┐
-                 │   Crash Test API    │
+                 │   FailFast API    │
                  └──────────┬──────────┘
                             │
                             ▼

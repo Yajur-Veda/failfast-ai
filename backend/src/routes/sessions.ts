@@ -19,7 +19,7 @@ sessionsRouter.post("/sessions", (req, res) => {
       sessionId: session.id,
       status: session.status,
       monitorUrl: `/monitor/?session=${session.id}`,
-      cliCommand: `node cli/dist/index.js connect --session ${session.id} --api ${apiUrl}`,
+      cliCommand: `npx failfast-ai connect --session ${session.id} --api ${apiUrl}`,
       wsUrl: `/ws?runId=${session.id}`,
     });
   } catch (err) {

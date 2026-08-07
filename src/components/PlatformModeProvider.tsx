@@ -3,7 +3,7 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { checkApiHealth } from "@/lib/api-client";
 
-export type PlatformMode = "online" | "live";
+export type PlatformMode = "analyse" | "live";
 
 interface PlatformModeContextValue {
   mode: PlatformMode;
@@ -13,7 +13,7 @@ interface PlatformModeContextValue {
 }
 
 const PlatformModeContext = createContext<PlatformModeContextValue>({
-  mode: "online",
+  mode: "analyse",
   isHosted: false,
   apiOnline: null,
   loading: true,
@@ -28,7 +28,7 @@ export function PlatformModeProvider({ children }: { children: ReactNode }) {
     checkApiHealth().then(setApiOnline);
   }, []);
 
-  const mode: PlatformMode = apiOnline === true ? "live" : "online";
+  const mode: PlatformMode = apiOnline === true ? "live" : "analyse";
   const loading = apiOnline === null;
 
   return (
@@ -49,14 +49,14 @@ export function ModeBadge({ className }: { className?: string }) {
   if (mode === "live") {
     return (
       <span className={`badge border-neon-green/40 text-neon-green bg-neon-green/10 ${className ?? ""}`}>
-        ● LIVE MODE
+        ● LIVE
       </span>
     );
   }
 
   return (
     <span className={`badge border-neon-cyan/40 text-neon-cyan bg-neon-cyan/10 ${className ?? ""}`}>
-      ○ ONLINE MODE
+      ○ ANALYSE
     </span>
   );
 }

@@ -31,7 +31,7 @@ function ModeSwitcher({ className }: { className?: string }) {
   return (
     <div className={cn("inline-flex rounded-lg border border-border bg-surface/80 p-0.5 w-full sm:w-auto", className)}>
       <Link
-        href="/online/"
+        href="/analyse/"
         className={cn(
           "flex-1 sm:flex-none text-center px-3 py-1.5 text-xs font-mono rounded-md transition-all",
           !isLivePage
@@ -39,7 +39,7 @@ function ModeSwitcher({ className }: { className?: string }) {
             : "text-muted hover:text-foreground"
         )}
       >
-        Online
+        Analyse
       </Link>
       <Link
         href="/live/"
@@ -78,7 +78,8 @@ export function Navbar() {
           <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-neon-green/10 border border-neon-green/30 group-hover:neon-glow-green transition-all">
             <Zap className="h-4 w-4 text-neon-green" />
           </div>
-          <span className="font-bold text-foreground hidden md:block text-sm">AI Agent Crash Test</span>
+          <span className="font-bold text-foreground hidden md:block text-sm">FailFast AI</span>
+          <span className="font-bold text-foreground md:hidden text-sm">FailFast</span>
         </Link>
 
         {/* Desktop nav */}
@@ -108,7 +109,7 @@ export function Navbar() {
           </Link>
 
           <a
-            href="https://github.com/shubhransh-gupta/ai-agent-crash-test"
+            href="https://github.com/shubhransh-gupta/failfast-ai"
             target="_blank"
             rel="noopener noreferrer"
             className="hidden xl:block p-2 text-muted hover:text-foreground transition-colors"

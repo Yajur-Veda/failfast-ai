@@ -1,5 +1,7 @@
 # Benchmark Format
 
+**FailFast.ai — AI Agent Crash Test**
+
 ## Crash Test Report
 
 Every completed crash test produces a normalized report:
@@ -34,7 +36,7 @@ interface CrashTestReport {
 Reports can be exported as plain text for social sharing:
 
 ```
-AI AGENT CRASH TEST
+FAILFAST.AI — AI AGENT CRASH TEST
 
 {agent.name}
 {challenge.name} Challenge

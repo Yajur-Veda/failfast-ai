@@ -13,7 +13,7 @@ export const AGENTS = [
   { id: "cursor", name: "Cursor", model: "composer", provider: "Cursor" },
   { id: "copilot", name: "Copilot", model: "copilot", provider: "GitHub" },
   { id: "gemini", name: "Gemini", model: "gemini-2.5-pro", provider: "Google" },
-  { id: "demo", name: "Demo Agent", model: "demo-v1", provider: "Crash Test Lab" },
+  { id: "demo", name: "Demo Agent", model: "demo-v1", provider: "FailFast AI" },
 ];
 
 export const CHALLENGES: Challenge[] = [

@@ -7,7 +7,7 @@ import type { StartCrashTestRequest } from "../types/index.js";
 export const crashTestRouter = Router();
 
 crashTestRouter.get("/health", (_req, res) => {
-  res.json({ status: "ok", service: "ai-agent-crash-test-api" });
+  res.json({ status: "ok", service: "failfast-ai-api" });
 });
 
 crashTestRouter.get("/challenges", (_req, res) => {

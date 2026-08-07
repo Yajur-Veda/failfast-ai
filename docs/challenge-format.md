@@ -1,5 +1,7 @@
 # Challenge Format
 
+**FailFast.ai — AI Agent Crash Test**
+
 ## Challenge Schema
 
 ```typescript

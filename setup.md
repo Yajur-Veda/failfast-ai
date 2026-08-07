@@ -1,8 +1,17 @@
-# Setup Guide — AI Agent Crash Test
+# Setup Guide — FailFast.ai
 
-Complete instructions to install, configure, and run a real agent performance test with Cursor, Claude Code, Codex, or any AI coding agent.
+**AI Agent Crash Test** — complete instructions to install, configure, and run a real agent performance test with Cursor, Claude Code, Codex, or any AI coding agent.
 
 **Author: Shubhransh Gupta**
+
+---
+
+## Analyse Mode vs Live Mode
+
+- **Analyse Mode** — hosted at https://shubhransh-gupta.github.io/failfast-ai/ or local UI without the API. Browse challenges, watch simulated crash tests, and review sample data. No agent connection.
+- **Live Mode** — local install with `npm run dev:all`. Connect your agent via CLI, run real chaos tests, and get a performance report.
+
+The rest of this guide covers **Live Mode** setup and usage.
 
 ---
 
@@ -15,7 +24,7 @@ Complete instructions to install, configure, and run a real agent performance te
 - [Agent-Specific Instructions](#agent-specific-instructions)
 - [What Happens During a Test](#what-happens-during-a-test)
 - [Reading Your Performance Report](#reading-your-performance-report)
-- [Demo Mode vs Real Testing](#demo-mode-vs-real-testing)
+- [Analyse Mode vs Live Mode](#analyse-mode-vs-live-mode)
 - [Available Commands](#available-commands)
 - [Troubleshooting](#troubleshooting)
 
@@ -44,8 +53,8 @@ Optional:
 ### Step 1 — Clone the repository
 
 ```bash
-git clone https://github.com/shubhransh-gupta/ai-agent-crash-test.git
-cd ai-agent-crash-test
+git clone https://github.com/shubhransh-gupta/failfast-ai.git
+cd failfast-ai
 ```
 
 ### Step 2 — Install frontend dependencies
@@ -64,7 +73,7 @@ cd ..
 
 ### Step 4 — Build the CLI bridge
 
-The CLI connects your terminal agent to the crash test platform.
+The CLI connects your terminal agent to FailFast.ai.
 
 ```bash
 npm run cli:build
@@ -104,7 +113,7 @@ You should see:
 
 ```
 [web]  ▲ Next.js — Local: http://localhost:3000
-[api]  AI AGENT CRASH TEST — API SERVER
+[api]  FAILFAST AI — API SERVER
        HTTP:  http://localhost:4000/api
        WS:    ws://localhost:4000/ws?runId=<id>
 ```
@@ -122,14 +131,14 @@ curl http://localhost:4000/api/health
 Expected response:
 
 ```json
-{"status":"ok","service":"ai-agent-crash-test-api"}
+{"status":"ok","service":"failfast-ai-api"}
 ```
 
 ### Step 4 — Open the Launch Pad
 
 Go to: **http://localhost:3000/run/**
 
-You should see a green status: **"Crash Test API online — ready for live agent testing"**
+You should see a green status: **"FailFast API online — ready for live agent testing"**
 
 If you see a yellow warning, the API is not running — go back to Step 2.
 
@@ -162,7 +171,7 @@ Example (replace `<SESSION_ID>` with your actual session ID):
 
 ```bash
 cd ~/my-crash-test-project
-node /path/to/ai-agent-crash-test/cli/dist/index.js connect \
+node /path/to/failfast-ai/cli/dist/index.js connect \
   --session <SESSION_ID> \
   --api http://localhost:4000
 ```
@@ -171,7 +180,7 @@ Or from inside the repo using npm:
 
 ```bash
 cd ~/my-crash-test-project
-npm run cli:connect --prefix /path/to/ai-agent-crash-test -- \
+npm run cli:connect --prefix /path/to/failfast-ai -- \
   --session <SESSION_ID> \
   --api http://localhost:4000
 ```
@@ -350,10 +359,10 @@ Use this to compare agents or track improvements over time.
 
 ---
 
-## Demo Mode vs Real Testing
+## Analyse Mode vs Live Mode
 
-| Feature | GitHub Pages (Demo) | Local Setup (Real) |
-|---------|--------------------|--------------------|
+| Feature | Analyse Mode (GitHub Pages) | Live Mode (Local) |
+|---------|----------------------------|-------------------|
 | View UI | ✅ | ✅ |
 | Simulated crash test | ✅ | ✅ |
 | Connect your agent | ❌ | ✅ |
@@ -362,11 +371,17 @@ Use this to compare agents or track improvements over time.
 | Chaos tests on your code | ❌ | ✅ |
 | Real performance report | ❌ | ✅ |
 
-**GitHub Pages** (https://shubhransh-gupta.github.io/ai-agent-crash-test/) is static hosting — it shows the UI and a simulated demo only. It cannot run the API or connect to your terminal.
+**Analyse Mode** (https://shubhransh-gupta.github.io/failfast-ai/) is static hosting — it shows the UI and simulated demos only. It cannot run the API or connect to your terminal.
 
-**To test real agent performance**, you must run locally with `npm run dev:all`.
+**Live Mode** requires running locally with `npm run dev:all`.
 
-### Try demo without setup
+### Try Analyse Mode without setup
+
+```
+https://shubhransh-gupta.github.io/failfast-ai/crash-test/?demo=true
+```
+
+Or locally:
 
 ```
 http://localhost:3000/crash-test/?demo=true
@@ -397,7 +412,7 @@ Run all commands from the **repo root** unless noted.
 ### CLI usage
 
 ```bash
-node cli/dist/index.js connect --session <SESSION_ID> --api http://localhost:4000
+npx failfast-ai connect --session <SESSION_ID> --api http://localhost:4000
 ```
 
 Help:
@@ -496,7 +511,7 @@ npm run cli:build
 ```
 Terminal 1 (repo root):     npm run dev:all
 Browser:                    http://localhost:3000/run/
-Terminal 2 (project):       node cli/dist/index.js connect --session <ID> --api http://localhost:4000
+Terminal 2 (project):       npx failfast-ai connect --session <ID> --api http://localhost:4000
 Monitor:                    http://localhost:3000/monitor/?session=<ID>
 Report:                     http://localhost:3000/results/<ID>/
 ```

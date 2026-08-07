@@ -73,7 +73,7 @@ export default function SetupPage() {
       <div className="glass-panel p-6 mb-10 border-neon-yellow/30">
         <p className="text-sm font-semibold mb-2">Running on GitHub Pages?</p>
         <p className="text-sm text-muted">
-          This page documents Live Mode setup. The hosted site is Online Mode only (mock demos).
+          This page documents Live Mode setup. The hosted site is Analyse Mode only (mock demos).
           Clone the repo and run locally to activate Live Mode.
         </p>
       </div>
@@ -327,7 +327,7 @@ export default function SetupPage() {
             </div>
             <div className="mt-4">
               <p className="text-xs font-mono text-muted mb-2">CLI usage</p>
-              <SetupCodeBlock code="node cli/dist/index.js connect --session <SESSION_ID> --api http://localhost:4000" />
+              <SetupCodeBlock code="npx failfast-ai connect --session <SESSION_ID> --api http://localhost:4000" />
             </div>
           </Section>
 

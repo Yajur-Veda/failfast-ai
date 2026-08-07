@@ -42,7 +42,7 @@ export function CrashLabVisualizer({
   return (
     <div className={cn("glass-panel p-0 overflow-hidden relative scanlines", className)}>
       <div className="border-b border-border px-4 py-2 flex items-center justify-between bg-surface-elevated/50">
-        <span className="font-mono text-xs text-neon-cyan tracking-widest">AI AGENT CRASH LAB</span>
+        <span className="font-mono text-xs text-neon-cyan tracking-widest">FAILFAST LAB</span>
         <div className="flex items-center gap-2">
           <div className={cn("status-led", isRunning ? "status-led-active animate-pulse-glow" : "bg-muted/30")} />
           <span className="text-xs font-mono text-muted">{isRunning ? "ACTIVE" : "STANDBY"}</span>

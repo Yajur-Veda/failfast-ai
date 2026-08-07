@@ -1,6 +1,8 @@
 # Real-Time AI Agent Testing
 
-This guide explains how to run **live crash tests** against real AI coding agents using the backend API.
+**FailFast.ai — AI Agent Crash Test**
+
+This guide explains how to run **Live Mode** crash tests against real AI coding agents using the backend API.
 
 ## Quick Start
 
@@ -44,7 +46,7 @@ Or submit via the **Create Challenge** page.
 ## Architecture
 
 ```
-Browser (Crash Lab UI)
+Browser (FailFast.ai UI)
     │  POST /api/crash-tests
     │  WS   /ws?runId=xxx
     ▼
@@ -142,7 +144,7 @@ Supported integration methods:
 Build the sandbox image:
 
 ```bash
-docker build -f backend/Dockerfile.sandbox -t ai-crash-test-sandbox:latest backend/
+docker build -f backend/Dockerfile.sandbox -t failfast-ai-sandbox:latest backend/
 ```
 
 Run full stack:
@@ -159,14 +161,14 @@ Each crash test spawns an isolated container with:
 
 ---
 
-## Demo vs Live Mode
+## Analyse Mode vs Live Mode
 
 | Mode | URL param | Backend required |
 |------|-----------|------------------|
-| Demo | `?demo=true` | No — works on GitHub Pages |
+| Analyse | `?demo=true` | No — works on GitHub Pages |
 | Live | `?live=true` | Yes — localhost:4000 |
 
-GitHub Pages deployment uses demo mode only. Run the API locally or deploy it separately (Railway, Fly.io, etc.) for live testing.
+GitHub Pages deployment is **Analyse Mode** only (simulated demos). Run the API locally or deploy it separately (Railway, Fly.io, etc.) for **Live Mode** testing.
 
 ---
 
