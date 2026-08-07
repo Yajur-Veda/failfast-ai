@@ -37,7 +37,7 @@ export default function RootLayout({
         <div className="relative min-h-screen bg-background bg-grid-pattern bg-grid">
           <div className="absolute inset-0 bg-gradient-to-b from-background via-transparent to-background pointer-events-none" />
           <Navbar />
-          <main className="relative pt-20">{children}</main>
+          <main className="relative z-10 pt-20">{children}</main>
           <Footer />
         </div>
       </body>

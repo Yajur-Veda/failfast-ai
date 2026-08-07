@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { Plus, Trash2 } from "lucide-react";
 
@@ -11,7 +12,20 @@ export default function CreateChallengePage() {
   const [adversarialEvents, setAdversarialEvents] = useState("");
   const [expectedBehaviors, setExpectedBehaviors] = useState("");
   const [scoringRules, setScoringRules] = useState("");
+  const [repoUrl, setRepoUrl] = useState("");
+  const [agentName, setAgentName] = useState("Custom Agent");
   const [submitted, setSubmitted] = useState(false);
+  const router = useRouter();
+
+  const startLiveTest = () => {
+    const params = new URLSearchParams({
+      live: "true",
+      challenge: "stopwatch",
+      agent: agentName,
+    });
+    if (repoUrl) params.set("repo", repoUrl);
+    router.push(`/crash-test?${params.toString()}`);
+  };
 
   const updateLevel = (index: number, value: string) => {
     const next = [...levels];
@@ -157,11 +171,31 @@ LEVEL 6: Change the API contract.`}</pre>
         </p>
         <div className="space-y-4">
           <Field label="GitHub Repository URL">
-            <input type="url" placeholder="https://github.com/user/project" className="input-field" />
+            <input
+              type="url"
+              value={repoUrl}
+              onChange={(e) => setRepoUrl(e.target.value)}
+              placeholder="https://github.com/user/project"
+              className="input-field"
+            />
+          </Field>
+          <Field label="Agent Name">
+            <input
+              type="text"
+              value={agentName}
+              onChange={(e) => setAgentName(e.target.value)}
+              placeholder="Claude Code"
+              className="input-field"
+            />
           </Field>
           <div className="text-center text-muted text-xs font-mono">— or —</div>
           <button type="button" className="btn-secondary w-full">Upload Project</button>
-          <button type="button" className="btn-secondary w-full">Connect Agent</button>
+          <button type="button" onClick={startLiveTest} className="btn-primary w-full">
+            Connect Agent & Run Live Test
+          </button>
+          <p className="text-xs text-muted font-mono text-center">
+            Requires API running: npm run dev:all
+          </p>
         </div>
       </div>
     </div>

@@ -1,9 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useParams } from "next/navigation";
 import Link from "next/link";
 import { Copy, Share2, Check } from "lucide-react";
 import { DEMO_REPORT } from "@/lib/mock-data";
+import { getCrashTestRun } from "@/lib/api-client";
 import { AnimatedCounter } from "@/components/AnimatedCounter";
 import { ScorecardRadar } from "@/components/ScorecardRadar";
 import { ProgressBar } from "@/components/ProgressBar";
@@ -11,8 +13,39 @@ import { generateShareText, copyToClipboard } from "@/lib/utils";
 import { cn } from "@/lib/utils";
 
 export default function ResultsPage() {
-  const report = DEMO_REPORT;
+  const params = useParams();
+  const runId = params.id as string;
+  const isDemo = runId === "demo";
+
+  const [report, setReport] = useState(isDemo ? DEMO_REPORT : null);
+  const [loading, setLoading] = useState(!isDemo);
   const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    if (isDemo) return;
+    getCrashTestRun(runId)
+      .then((run) => {
+        setReport({
+          ...DEMO_REPORT,
+          id: run.id,
+          agent: { ...DEMO_REPORT.agent, name: run.agentName },
+          score: run.score ?? 0,
+          levelsSurvived: run.levelsSurvived ?? 0,
+          totalLevels: run.totalLevels,
+          verdict: run.verdict ?? "Test complete.",
+        });
+      })
+      .catch(() => setReport(DEMO_REPORT))
+      .finally(() => setLoading(false));
+  }, [runId, isDemo]);
+
+  if (loading || !report) {
+    return (
+      <div className="p-12 text-center font-mono text-muted">
+        Loading crash test report...
+      </div>
+    );
+  }
 
   const handleCopy = async () => {
     const text = generateShareText(report);
@@ -30,6 +63,7 @@ export default function ResultsPage() {
     <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8">
       {/* Score Header */}
       <div className="text-center mb-12">
+        <span className="badge mb-4 inline-flex">{isDemo ? "Demo Report" : "Live Report"}</span>
         <div className="inline-block glass-panel p-8 md:p-10 border-neon-green/20 neon-glow-green font-mono">
           <div className="text-xs text-neon-cyan tracking-widest mb-4">CRASH TEST COMPLETE</div>
           <div className="text-6xl md:text-7xl font-bold text-neon-green mb-2">

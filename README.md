@@ -57,6 +57,29 @@ Works on Vercel or any Node.js host with standard Next.js deployment.
 
 The entire platform works without a backend. Click **Crash Test An Agent** to run a simulated 7-level stopwatch challenge with realistic mock data including failures, recoveries, and hallucinations.
 
+## Real-Time Agent Testing
+
+Run the backend API to stream live crash tests via WebSocket:
+
+```bash
+npm install && cd backend && npm install && cd ..
+npm run dev:all
+```
+
+Open live mode:
+
+```
+http://localhost:3000/crash-test/?live=true&challenge=stopwatch&agent=My+Agent
+```
+
+Optional GitHub repo:
+
+```
+http://localhost:3000/crash-test/?live=true&challenge=stopwatch&repo=https://github.com/you/project
+```
+
+See [docs/realtime-testing.md](docs/realtime-testing.md) for API reference and agent integration.
+
 ## Architecture
 
 ```
@@ -81,7 +104,7 @@ See [docs/architecture.md](docs/architecture.md) for full details.
 - [Scoring Methodology](docs/scoring.md)
 - [Sandbox Requirements](docs/sandbox.md)
 - [Adding Custom Challenges](docs/challenge-format.md)
-- [Adding AI Agents](docs/adding-agents.md)
+- [Real-Time Testing](docs/realtime-testing.md)
 
 ## Tech Stack
 

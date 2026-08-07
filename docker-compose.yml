@@ -1,0 +1,35 @@
+services:
+  api:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "4000:4000"
+    environment:
+      - PORT=4000
+      - CORS_ORIGIN=http://localhost:3000
+      - DOCKER_ENABLED=true
+      - SANDBOX_IMAGE=ai-crash-test-sandbox:latest
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./backend/.sandboxes:/app/.sandboxes
+    depends_on:
+      - sandbox-image
+
+  sandbox-image:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile.sandbox
+    image: ai-crash-test-sandbox:latest
+    command: ["true"]
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile.web
+    ports:
+      - "3000:3000"
+    environment:
+      - NEXT_PUBLIC_API_URL=http://localhost:4000
+    depends_on:
+      - api

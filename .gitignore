@@ -4,6 +4,11 @@
 .pnp.js
 .yarn/install-state.gz
 
+# backend
+backend/node_modules
+backend/dist
+backend/.sandboxes
+
 # testing
 /coverage
 
