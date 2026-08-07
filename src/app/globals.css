@@ -1,0 +1,146 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --neon-green: #00ff88;
+    --neon-cyan: #00d4ff;
+    --neon-red: #ff3366;
+    --neon-purple: #a855f7;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+
+  ::selection {
+    @apply bg-neon-green/20 text-neon-green;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply bg-surface/80 backdrop-blur-xl border border-border rounded-lg;
+  }
+
+  .glass-panel-elevated {
+    @apply bg-surface-elevated/90 backdrop-blur-xl border border-border rounded-lg;
+  }
+
+  .terminal-text {
+    @apply font-mono text-sm leading-relaxed;
+  }
+
+  .neon-glow-green {
+    box-shadow: 0 0 20px rgba(0, 255, 136, 0.15),
+      0 0 40px rgba(0, 255, 136, 0.05);
+  }
+
+  .neon-glow-cyan {
+    box-shadow: 0 0 20px rgba(0, 212, 255, 0.15),
+      0 0 40px rgba(0, 212, 255, 0.05);
+  }
+
+  .neon-glow-red {
+    box-shadow: 0 0 20px rgba(255, 51, 102, 0.15),
+      0 0 40px rgba(255, 51, 102, 0.05);
+  }
+
+  .status-led {
+    @apply w-2 h-2 rounded-full;
+  }
+
+  .status-led-active {
+    @apply bg-neon-green shadow-[0_0_8px_rgba(0,255,136,0.8)];
+  }
+
+  .status-led-warning {
+    @apply bg-neon-yellow shadow-[0_0_8px_rgba(255,204,0,0.8)];
+  }
+
+  .status-led-error {
+    @apply bg-neon-red shadow-[0_0_8px_rgba(255,51,102,0.8)];
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 bg-neon-green text-background font-semibold rounded-lg
+      hover:bg-neon-green/90 transition-all duration-200 neon-glow-green;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 border border-border-bright text-foreground font-medium rounded-lg
+      hover:border-neon-cyan/50 hover:text-neon-cyan transition-all duration-200;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 text-muted hover:text-foreground transition-colors;
+  }
+
+  .section-heading {
+    @apply text-3xl md:text-4xl font-bold tracking-tight;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1.5 px-3 py-1 text-xs font-mono uppercase tracking-wider
+      border border-border rounded-full text-muted;
+  }
+
+  .input-field {
+    @apply w-full bg-surface border border-border rounded-lg px-4 py-3 text-sm font-mono
+      text-foreground placeholder:text-muted/50 focus:outline-none focus:border-neon-green/50
+      focus:ring-1 focus:ring-neon-green/20 transition-colors;
+  }
+
+  .scanlines::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0, 0, 0, 0.03) 2px,
+      rgba(0, 0, 0, 0.03) 4px
+    );
+    pointer-events: none;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-neon-green via-neon-cyan to-neon-purple;
+  }
+
+  .border-gradient {
+    border-image: linear-gradient(
+        135deg,
+        rgba(0, 255, 136, 0.3),
+        rgba(0, 212, 255, 0.3)
+      )
+      1;
+  }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #12121a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2a2a3a;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3a3a4f;
+}
