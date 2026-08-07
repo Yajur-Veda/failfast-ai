@@ -49,6 +49,9 @@ export function getWsUrl(sessionId: string): string {
 }
 
 export async function checkApiHealth(): Promise<boolean> {
+  if (typeof window !== "undefined" && window.location.hostname.includes("github.io")) {
+    return false;
+  }
   try {
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), 3000);

@@ -2,8 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
-import { ArrowRight, FlaskConical, Flame, Trophy, Globe, Terminal, Play } from "lucide-react";
+import { ArrowRight, Flame, Globe, Terminal, Play } from "lucide-react";
 import { CrashLabVisualizer } from "@/components/CrashLabVisualizer";
 import { ChallengeCard } from "@/components/ChallengeCard";
 import { CHALLENGES } from "@/lib/mock-data";
@@ -22,14 +21,14 @@ export default function HomePage() {
 
   return (
     <>
-      {/* Hero */}
+      {/* Hero — no JS-dependent opacity; must render visible on static GitHub Pages */}
       <section className="relative overflow-hidden">
         <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-neon-green/5 rounded-full blur-3xl pointer-events-none" />
         <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-neon-cyan/5 rounded-full blur-3xl pointer-events-none" />
 
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
+            <div>
               <div className="badge mb-6 border-neon-green/30 text-neon-green font-mono">
                 FailFast AI
               </div>
@@ -42,7 +41,6 @@ export default function HomePage() {
                 Explore mock demos in Analyse mode, or benchmark your real agent locally in Live mode.
               </p>
 
-              {/* Mode selector */}
               <div className="grid sm:grid-cols-2 gap-3 mb-8 max-w-lg">
                 <Link href="/analyse/" className="group rounded-xl border border-border bg-surface/50 p-5 hover:border-neon-cyan/40 transition-all">
                   <p className="text-xs font-mono text-neon-cyan mb-1">Analyse</p>
@@ -66,16 +64,15 @@ export default function HomePage() {
                 )}
                 <Link href="/live/" className="btn-secondary text-base">Live Mode Setup</Link>
               </div>
-            </motion.div>
+            </div>
 
-            <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.6, delay: 0.2 }}>
+            <div>
               <HeroVisualizer />
-            </motion.div>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Tagline */}
       <section className="border-y border-border bg-surface/30">
         <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 text-center">
           <p className="text-muted font-mono text-sm">
@@ -84,19 +81,18 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* How It Works */}
       <section className="py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <h2 className="section-heading text-center mb-4">How It Works</h2>
           <p className="text-muted text-center mb-12 max-w-2xl mx-auto">Three steps from simple task to software crash test.</p>
           <div className="grid md:grid-cols-3 gap-8 mb-12">
-            {STEPS.map((step, i) => (
-              <motion.div key={step.num} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1 }} className="glass-panel p-6">
+            {STEPS.map((step) => (
+              <div key={step.num} className="glass-panel p-6">
                 <span className="text-neon-cyan font-mono text-sm">{step.num}</span>
                 <h3 className="text-xl font-bold mt-2 mb-3">{step.title}</h3>
                 {step.example && <p className="font-mono text-neon-green text-sm mb-3">&gt; {step.example}</p>}
                 <p className="text-muted text-sm">{step.description}</p>
-              </motion.div>
+              </div>
             ))}
           </div>
           <div className="flex flex-wrap justify-center gap-3 font-mono text-sm">
@@ -110,9 +106,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Daily Challenge - Analyse demo only */}
       <section className="py-16 border-y border-border">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
           <div className="glass-panel p-8 md:p-10 border-neon-orange/20 relative overflow-hidden">
             <div className="relative grid md:grid-cols-2 gap-8 items-center">
               <div>
@@ -131,7 +126,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Challenges */}
       <section className="py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex items-end justify-between mb-10">
@@ -147,7 +141,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* CTA */}
       <section className="py-16 border-t border-border">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid md:grid-cols-2 gap-6">
