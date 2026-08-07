@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
-import { ModeBar } from "@/components/ModeBar";
 import { PlatformModeProvider } from "@/components/PlatformModeProvider";
 import "./globals.css";
 
@@ -41,9 +40,8 @@ export default function RootLayout({
             <div className="absolute inset-0 bg-gradient-to-b from-background via-transparent to-background pointer-events-none" />
             <div className="fixed top-0 left-0 right-0 z-50">
               <Navbar />
-              <ModeBar />
             </div>
-            <main className="relative z-10 pt-[7.5rem] sm:pt-[7rem]">{children}</main>
+            <main className="relative z-10 pt-[3.75rem]">{children}</main>
             <Footer />
           </div>
         </PlatformModeProvider>

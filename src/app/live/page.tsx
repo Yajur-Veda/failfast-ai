@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { Terminal, Download, Server, Zap, ArrowRight, Check } from "lucide-react";
 import { useState } from "react";
-import { ModeBadge, usePlatformMode } from "@/components/PlatformModeProvider";
+import { usePlatformMode } from "@/components/PlatformModeProvider";
 import { SetupCodeBlock } from "@/components/SetupCodeBlock";
 import { checkApiHealth } from "@/lib/api-client";
 import { cn } from "@/lib/utils";
@@ -69,12 +69,9 @@ export default function LiveModePage() {
   return (
     <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
       <div className="mb-10">
-        <ModeBadge className="mb-4" />
         <h1 className="section-heading mb-3">Live Mode</h1>
-        <p className="text-muted max-w-3xl leading-relaxed">
-          Benchmark <strong className="text-foreground">your own AI agents</strong> — Cursor, Claude Code,
-          Codex, Copilot, or Gemini — on your local machine. Connect via CLI, run real chaos tests,
-          and get an actual performance report.
+        <p className="text-muted max-w-2xl leading-relaxed">
+          Install locally, connect your agent via CLI, and benchmark Cursor, Codex, or Claude Code on your machine.
         </p>
       </div>
 

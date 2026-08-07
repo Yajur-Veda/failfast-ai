@@ -7,7 +7,7 @@ import { ArrowRight, FlaskConical, Flame, Trophy, Globe, Terminal, Play } from "
 import { CrashLabVisualizer } from "@/components/CrashLabVisualizer";
 import { ChallengeCard } from "@/components/ChallengeCard";
 import { CHALLENGES } from "@/lib/mock-data";
-import { ModeBadge, usePlatformMode } from "@/components/PlatformModeProvider";
+import { usePlatformMode } from "@/components/PlatformModeProvider";
 
 const STEPS = [
   { num: "01", title: "Give It A Challenge", example: "Build a stopwatch.", description: "Start with a simple, well-defined software task." },
@@ -30,35 +30,26 @@ export default function HomePage() {
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
-              <ModeBadge className="mb-4" />
-
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-tight mb-6">
                 How long can your{" "}
                 <span className="text-gradient">AI agent survive?</span>
               </h1>
 
               <p className="text-lg text-muted leading-relaxed mb-8">
-                Two modes: explore with mock demos online, or benchmark your real agent locally in Live Mode.
+                Explore mock demos online, or benchmark your real agent locally.
               </p>
 
-              {/* Mode selector cards */}
-              <div className="grid sm:grid-cols-2 gap-4 mb-8">
-                <Link href="/online/" className="glass-panel p-5 border-neon-cyan/30 hover:border-neon-cyan/60 transition-all group">
-                  <Globe className="w-6 h-6 text-neon-cyan mb-3" />
-                  <h3 className="font-bold mb-1 group-hover:text-neon-cyan transition-colors">Online Mode</h3>
-                  <p className="text-xs text-muted mb-3">Browse challenges, watch demo crash tests, view sample leaderboard & results. Mock data only.</p>
-                  <span className="text-xs font-mono text-neon-cyan flex items-center gap-1">
-                    Explore <ArrowRight className="w-3 h-3" />
-                  </span>
+              {/* Mode selector */}
+              <div className="grid sm:grid-cols-2 gap-3 mb-8 max-w-lg">
+                <Link href="/online/" className="group rounded-xl border border-border bg-surface/50 p-5 hover:border-neon-cyan/40 transition-all">
+                  <p className="text-xs font-mono text-neon-cyan mb-1">Online</p>
+                  <p className="font-semibold mb-1 group-hover:text-neon-cyan transition-colors">Explore & demo</p>
+                  <p className="text-xs text-muted">Mock crash tests & sample data</p>
                 </Link>
-
-                <Link href="/live/" className="glass-panel p-5 border-neon-green/30 hover:border-neon-green/60 transition-all group">
-                  <Terminal className="w-6 h-6 text-neon-green mb-3" />
-                  <h3 className="font-bold mb-1 group-hover:text-neon-green transition-colors">Live Mode</h3>
-                  <p className="text-xs text-muted mb-3">Install locally, connect Cursor/Codex via CLI, run real chaos tests, get your performance report.</p>
-                  <span className="text-xs font-mono text-neon-green flex items-center gap-1">
-                    {mode === "live" ? "Launch Pad" : "Setup & connect"} <ArrowRight className="w-3 h-3" />
-                  </span>
+                <Link href="/live/" className="group rounded-xl border border-border bg-surface/50 p-5 hover:border-neon-green/40 transition-all">
+                  <p className="text-xs font-mono text-neon-green mb-1">Live</p>
+                  <p className="font-semibold mb-1 group-hover:text-neon-green transition-colors">Test your agent</p>
+                  <p className="text-xs text-muted">Local install + CLI connect</p>
                 </Link>
               </div>
 
@@ -83,10 +74,9 @@ export default function HomePage() {
 
       {/* Tagline */}
       <section className="border-y border-border bg-surface/30">
-        <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 text-center">
-          <p className="text-muted font-mono text-sm">Humanity&apos;s Got Talent. But for AI coding agents.</p>
-          <p className="text-muted/60 font-mono text-xs mt-2">
-            Online Mode = mock demos · Live Mode = real agent benchmarking on your machine
+        <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 text-center">
+          <p className="text-muted font-mono text-sm">
+            We don&apos;t benchmark how AI writes code. We benchmark how long its code survives.
           </p>
         </div>
       </section>

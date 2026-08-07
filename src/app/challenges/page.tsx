@@ -3,9 +3,8 @@
 import { useState } from "react";
 import { ChallengeCard } from "@/components/ChallengeCard";
 import { CHALLENGES, CATEGORIES } from "@/lib/mock-data";
-import { ModeBadge, usePlatformMode } from "@/components/PlatformModeProvider";
+import { usePlatformMode } from "@/components/PlatformModeProvider";
 import { cn } from "@/lib/utils";
-import Link from "next/link";
 
 export default function ChallengesPage() {
   const [category, setCategory] = useState<string>("All");
@@ -19,18 +18,12 @@ export default function ChallengesPage() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
       <div className="mb-10">
-        <ModeBadge className="mb-4" />
         <h1 className="section-heading mb-3">Challenge Library</h1>
         <p className="text-muted max-w-2xl">
           {mode === "live"
-            ? "Pick a challenge and test your agent from the Launch Pad."
-            : "Preview adversarial challenges. In Online Mode, watch demo simulations only."}
+            ? "Pick a challenge and test your agent from Launch Pad."
+            : "Preview challenges and watch demo simulations."}
         </p>
-        {mode === "online" && (
-          <p className="text-xs font-mono text-neon-cyan mt-3">
-            Sample data · <Link href="/live/" className="hover:underline">Switch to Live Mode</Link> to benchmark your agent
-          </p>
-        )}
       </div>
 
       <div className="flex flex-wrap gap-2 mb-10">

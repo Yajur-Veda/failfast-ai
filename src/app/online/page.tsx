@@ -4,18 +4,14 @@ import Link from "next/link";
 import { Globe, Terminal, Play, Trophy, BarChart3, FlaskConical, ArrowRight } from "lucide-react";
 import { CHALLENGES } from "@/lib/mock-data";
 import { ChallengeCard } from "@/components/ChallengeCard";
-import { ModeBadge } from "@/components/PlatformModeProvider";
 
 export default function OnlineModePage() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
       <div className="mb-10">
-        <ModeBadge className="mb-4" />
-        <h1 className="section-heading mb-3">Online Mode</h1>
-        <p className="text-muted max-w-3xl leading-relaxed">
-          Browse the platform, watch simulated crash tests, and explore sample benchmark results.
-          Everything here uses <span className="text-neon-cyan font-mono">mock data</span> — no real
-          agent runs on this site.
+        <h1 className="section-heading mb-3">Explore Online</h1>
+        <p className="text-muted max-w-2xl leading-relaxed">
+          Watch simulated crash tests and browse sample results. Mock data only — install locally for real agent benchmarking.
         </p>
       </div>
 
