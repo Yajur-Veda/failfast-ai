@@ -15,13 +15,19 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const siteBase = process.env.GITHUB_PAGES === "true" ? "/failfast-ai" : "";
+
 export const metadata: Metadata = {
-  title: "FailFast AI — How long can your AI agent survive?",
+  title: "FailFast.ai — AI Agent Crash Test",
   description:
     "Benchmark and adversarial testing platform for AI coding agents. Don't ask if it can code — try to break its code.",
   authors: [{ name: "Shubhransh Gupta" }],
+  icons: {
+    icon: [{ url: `${siteBase}/icon.svg`, type: "image/svg+xml" }],
+    apple: [{ url: `${siteBase}/apple-icon.svg`, type: "image/svg+xml" }],
+  },
   openGraph: {
-    title: "FailFast AI",
+    title: "FailFast.ai — AI Agent Crash Test",
     description: "We don't benchmark how AI writes code. We benchmark how long its code survives.",
     type: "website",
   },
