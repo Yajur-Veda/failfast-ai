@@ -24,7 +24,7 @@ export default function CreateChallengePage() {
       agent: agentName,
     });
     if (repoUrl) params.set("repo", repoUrl);
-    router.push(`/crash-test?${params.toString()}`);
+    router.push(`/crash-test/?${params.toString()}`);
   };
 
   const updateLevel = (index: number, value: string) => {

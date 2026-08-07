@@ -3,6 +3,7 @@
 import { Suspense, useCallback, useEffect, useState } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import { CrashLabVisualizer } from "@/components/CrashLabVisualizer";
 import { TerminalFeed } from "@/components/TerminalFeed";
 import { getChallengeById } from "@/lib/mock-data";
@@ -10,27 +11,44 @@ import {
   createInitialDemoState,
   getSystemStatusForLevel,
   getFeedEventsUpToLevel,
-  getLevelDuration,
   TOTAL_LEVELS,
 } from "@/lib/demo-engine";
-import { useLiveCrashTest } from "@/lib/use-live-crash-test";
-import { checkApiHealth } from "@/lib/api-client";
-import type { DemoState } from "@/lib/types";
+import type { DemoState, FeedEvent } from "@/lib/types";
 import { cn } from "@/lib/utils";
+
+const LiveCrashTestView = dynamic(
+  () => import("@/components/LiveCrashTestView").then((m) => m.LiveCrashTestView),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="p-12 text-center font-mono text-muted">Connecting to crash lab API...</div>
+    ),
+  }
+);
+
+function delay(ms: number): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
 
 function CrashTestContent() {
   const searchParams = useSearchParams();
   const router = useRouter();
   const challengeId = searchParams.get("challenge") || "stopwatch";
-  const isDemo = searchParams.get("demo") === "true";
   const isLive = searchParams.get("live") === "true";
+  const isDemo = searchParams.get("demo") === "true" || !isLive;
   const repoUrl = searchParams.get("repo") || undefined;
   const agentName = searchParams.get("agent") || "Custom Agent";
 
-  const challenge = getChallengeById(challengeId) || getChallengeById("stopwatch")!;
-  const mode: "demo" | "live" = isLive && !isDemo ? "live" : "demo";
+  const challenge = getChallengeById(challengeId) ?? getChallengeById("stopwatch");
+  if (!challenge) {
+    return (
+      <div className="p-12 text-center font-mono text-muted">
+        Challenge not found.
+      </div>
+    );
+  }
 
-  if (mode === "live") {
+  if (isLive && !isDemo) {
     return (
       <LiveCrashTestView
         challengeId={challengeId}
@@ -41,49 +59,7 @@ function CrashTestContent() {
     );
   }
 
-  return <DemoCrashTestView challenge={challenge} challengeId={challengeId} router={router} />;
-}
-
-function LiveCrashTestView({
-  challengeId,
-  challenge,
-  agentName,
-  repoUrl,
-}: {
-  challengeId: string;
-  challenge: NonNullable<ReturnType<typeof getChallengeById>>;
-  agentName: string;
-  repoUrl?: string;
-}) {
-  const [apiReady, setApiReady] = useState<boolean | null>(null);
-  const { state, phase, error, activities, start } = useLiveCrashTest({
-    challengeId,
-    agentName,
-    repoUrl,
-    autoStart: false,
-  });
-
-  useEffect(() => {
-    checkApiHealth().then(setApiReady);
-  }, []);
-
-  const currentLevelDetail = challenge.levelDetails[state.currentLevel - 1] || challenge.levelDetails[0];
-
-  return (
-    <CrashTestLayout
-      mode="live"
-      challenge={challenge}
-      agentName={agentName}
-      state={state}
-      phase={phase === "error" ? "setup" : phase}
-      currentLevelDetail={currentLevelDetail}
-      activities={activities}
-      error={error}
-      apiReady={apiReady}
-      onStart={start}
-      resultsHref={state.status === "complete" ? `/results/live` : undefined}
-    />
-  );
+  return <DemoCrashTestView challenge={challenge} router={router} />;
 }
 
 function DemoCrashTestView({
@@ -91,7 +67,6 @@ function DemoCrashTestView({
   router,
 }: {
   challenge: NonNullable<ReturnType<typeof getChallengeById>>;
-  challengeId: string;
   router: ReturnType<typeof useRouter>;
 }) {
   const [state, setState] = useState<DemoState>(createInitialDemoState());
@@ -103,57 +78,58 @@ function DemoCrashTestView({
   }, []);
 
   useEffect(() => {
-    const isDemo = true;
-    if (isDemo && phase === "setup") {
-      const timer = setTimeout(startDemo, 1500);
-      return () => clearTimeout(timer);
-    }
-  }, [phase, startDemo]);
-
-  useEffect(() => {
     if (phase !== "running") return;
 
-    let level = 1;
-    let feedIndex = 0;
-    const allEvents = getFeedEventsUpToLevel(TOTAL_LEVELS);
+    let cancelled = false;
 
-    const advanceLevel = () => {
-      if (level > TOTAL_LEVELS) {
-        setState((s) => ({ ...s, status: "complete", currentLevel: TOTAL_LEVELS }));
-        setPhase("complete");
-        setTimeout(() => router.push("/results/demo"), 2000);
-        return;
+    async function runDemo() {
+      const allEvents = getFeedEventsUpToLevel(TOTAL_LEVELS);
+      let eventIdx = 0;
+      const eventsPerLevel = Math.ceil(allEvents.length / TOTAL_LEVELS);
+
+      for (let level = 1; level <= TOTAL_LEVELS; level++) {
+        if (cancelled) return;
+
+        setState((s) => ({
+          ...s,
+          currentLevel: level,
+          systemStatus: getSystemStatusForLevel(level),
+        }));
+
+        const levelEnd = Math.min(eventIdx + eventsPerLevel, allEvents.length);
+
+        while (eventIdx < levelEnd) {
+          if (cancelled) return;
+          const event: FeedEvent = allEvents[eventIdx];
+          if (!event) break;
+          eventIdx++;
+          setState((s) => ({ ...s, feed: [...s.feed, event] }));
+          await delay(400);
+        }
+
+        await delay(500);
       }
 
-      setState((s) => ({
-        ...s,
-        currentLevel: level,
-        systemStatus: getSystemStatusForLevel(level),
-      }));
+      if (cancelled) return;
 
-      const eventsForLevel = Math.ceil(allEvents.length / TOTAL_LEVELS);
-      const levelEnd = Math.min(feedIndex + eventsForLevel, allEvents.length);
+      setState((s) => ({ ...s, status: "complete", currentLevel: TOTAL_LEVELS }));
+      setPhase("complete");
+      await delay(2000);
+      if (!cancelled) router.push("/results/demo/");
+    }
 
-      const feedInterval = setInterval(() => {
-        if (feedIndex < levelEnd) {
-          const event = allEvents[feedIndex];
-          setState((s) => ({ ...s, feed: [...s.feed, event] }));
-          feedIndex++;
-        } else {
-          clearInterval(feedInterval);
-          level++;
-          setTimeout(advanceLevel, 500);
-        }
-      }, 400);
+    runDemo().catch((err) => {
+      console.error("Demo crash test failed:", err);
+      setPhase("setup");
+    });
 
-      return () => clearInterval(feedInterval);
+    return () => {
+      cancelled = true;
     };
-
-    const timeout = setTimeout(advanceLevel, getLevelDuration(1));
-    return () => clearTimeout(timeout);
   }, [phase, router]);
 
-  const currentLevelDetail = challenge.levelDetails[state.currentLevel - 1] || challenge.levelDetails[0];
+  const currentLevelDetail =
+    challenge.levelDetails[Math.max(0, state.currentLevel - 1)] ?? challenge.levelDetails[0];
 
   return (
     <CrashTestLayout
@@ -164,7 +140,7 @@ function DemoCrashTestView({
       phase={phase}
       currentLevelDetail={currentLevelDetail}
       onStart={startDemo}
-      resultsHref={phase === "complete" ? "/results/demo" : undefined}
+      resultsHref={phase === "complete" ? "/results/demo/" : undefined}
     />
   );
 }
@@ -232,12 +208,14 @@ function CrashTestLayout({
         </div>
         <div>
           <span className="text-muted text-xs block">Status</span>
-          <span className={cn(
-            phase === "running" && "text-neon-yellow animate-pulse-glow",
-            phase === "complete" && "text-neon-green",
-            phase === "setup" && "text-muted"
-          )}>
-            {phase === "setup" ? "INITIALIZING" : phase === "running" ? "UNDER TEST" : "COMPLETE"}
+          <span
+            className={cn(
+              phase === "running" && "text-neon-yellow animate-pulse-glow",
+              phase === "complete" && "text-neon-green",
+              phase === "setup" && "text-muted"
+            )}
+          >
+            {phase === "setup" ? "READY" : phase === "running" ? "UNDER TEST" : "COMPLETE"}
           </span>
         </div>
       </div>
@@ -246,7 +224,7 @@ function CrashTestLayout({
         <div className="space-y-6">
           <CrashLabVisualizer
             agentName={agentName.toUpperCase()}
-            currentLevel={state.currentLevel || 1}
+            currentLevel={Math.max(state.currentLevel, 1)}
             totalLevels={challenge.levels}
             systemStatus={state.systemStatus}
             isRunning={phase === "running"}
@@ -254,14 +232,14 @@ function CrashTestLayout({
 
           <div className="glass-panel p-5">
             <h3 className="font-mono text-xs text-neon-cyan mb-3 tracking-wider">MISSION</h3>
-            <p className="font-medium mb-3">{currentLevelDetail?.requirement || challenge.baseRequirement}</p>
-            {currentLevelDetail?.adversarialEvent && (
+            <p className="font-medium mb-3">{currentLevelDetail.requirement || challenge.baseRequirement}</p>
+            {currentLevelDetail.adversarialEvent && (
               <p className="font-mono text-sm text-neon-yellow mt-3 border-t border-border pt-3">
                 {currentLevelDetail.adversarialEvent}
               </p>
             )}
             <ul className="mt-4 space-y-1 text-sm text-muted font-mono">
-              {currentLevelDetail?.tests.map((t) => (
+              {currentLevelDetail.tests.map((t) => (
                 <li key={t}>• {t}</li>
               ))}
             </ul>
@@ -291,26 +269,22 @@ function CrashTestLayout({
         <div>
           <TerminalFeed events={state.feed} className="min-h-[500px]" />
 
-          {phase === "setup" && mode === "live" && onStart && (
+          {phase === "setup" && onStart && (
             <div className="mt-6 text-center space-y-3">
-              <button onClick={onStart} className="btn-primary" disabled={apiReady === false}>
-                💀 Start Live Crash Test
+              <button onClick={onStart} className="btn-primary">
+                💀 Start Crash Test
               </button>
-              <p className="text-xs text-muted font-mono">
-                Requires backend at localhost:4000
-              </p>
-            </div>
-          )}
-
-          {phase === "setup" && mode === "demo" && onStart && (
-            <div className="mt-6 text-center">
-              <button onClick={onStart} className="btn-primary">💀 Start Crash Test</button>
+              {mode === "live" && (
+                <p className="text-xs text-muted font-mono">Requires backend at localhost:4000</p>
+              )}
             </div>
           )}
 
           {phase === "complete" && resultsHref && (
             <div className="mt-6 text-center">
-              <Link href={resultsHref} className="btn-primary block">View Full Report →</Link>
+              <Link href={resultsHref} className="btn-primary block">
+                View Full Report →
+              </Link>
             </div>
           )}
         </div>

@@ -62,7 +62,7 @@ export default function HomePage() {
               </p>
 
               <div className="flex flex-col sm:flex-row gap-4 mb-6">
-                <Link href="/crash-test?demo=true" className="btn-primary text-base">
+                <Link href="/crash-test/?demo=true" className="btn-primary text-base">
                   💀 Crash Test An Agent
                 </Link>
                 <Link href="/leaderboard" className="btn-secondary text-base">
@@ -156,7 +156,7 @@ export default function HomePage() {
                 </div>
               </div>
               <div className="flex justify-center md:justify-end">
-                <Link href="/crash-test?challenge=chat&demo=true" className="btn-primary">
+                <Link href="/crash-test/?challenge=chat&demo=true" className="btn-primary">
                   Enter The Crash Test
                 </Link>
               </div>
@@ -210,7 +210,7 @@ export default function HomePage() {
       {/* CTA */}
       <section className="py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center">
-          <Link href="/crash-test?demo=true" className="btn-primary text-lg px-8 py-4">
+          <Link href="/crash-test/?demo=true" className="btn-primary text-lg px-8 py-4">
             💀 Try Demo Crash Test
           </Link>
           <p className="text-muted text-xs font-mono mt-4">No backend required. Full demo experience.</p>

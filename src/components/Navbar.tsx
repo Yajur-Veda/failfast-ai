@@ -50,7 +50,7 @@ export function Navbar() {
         </div>
 
         <div className="flex items-center gap-3">
-          <Link href="/crash-test?demo=true" className="btn-primary text-sm py-2 px-4 hidden sm:inline-flex">
+          <Link href="/crash-test/?demo=true" className="btn-primary text-sm py-2 px-4 hidden sm:inline-flex">
             Run Crash Test →
           </Link>
           <button
@@ -77,7 +77,7 @@ export function Navbar() {
               </Link>
             ))}
             <Link
-              href="/crash-test?demo=true"
+              href="/crash-test/?demo=true"
               className="block btn-primary text-sm py-2 mt-3 text-center"
               onClick={() => setOpen(false)}
             >

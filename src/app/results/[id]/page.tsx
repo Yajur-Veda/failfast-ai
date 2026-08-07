@@ -243,7 +243,7 @@ export default function ResultsPage() {
       </div>
 
       <div className="text-center space-y-4">
-        <Link href="/crash-test?demo=true" className="btn-primary">Run Another Crash Test</Link>
+        <Link href="/crash-test/?demo=true" className="btn-primary">Run Another Crash Test</Link>
         <Link href="/leaderboard" className="btn-ghost block text-sm">View Leaderboard</Link>
       </div>
     </div>

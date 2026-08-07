@@ -74,7 +74,7 @@ export function useLiveCrashTest({
           break;
         case "complete":
           setPhase("complete");
-          setTimeout(() => router.push(`/results/${msg.runId}`), 2000);
+          setTimeout(() => router.push(`/results/${msg.runId}/`), 2000);
           break;
       }
     },

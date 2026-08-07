@@ -48,7 +48,7 @@ export function ChallengeCard({ challenge, className }: ChallengeCardProps) {
       </div>
 
       <Link
-        href={`/crash-test?challenge=${challenge.id}&demo=true`}
+        href={`/crash-test/?challenge=${challenge.id}&demo=true`}
         className="btn-primary w-full mt-5 text-sm py-2.5"
       >
         Run Crash Test

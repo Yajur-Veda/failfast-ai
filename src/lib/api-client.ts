@@ -41,7 +41,10 @@ export function getWsUrl(runId: string): string {
 
 export async function checkApiHealth(): Promise<boolean> {
   try {
-    const res = await fetch(`${API_URL}/api/health`, { signal: AbortSignal.timeout(3000) });
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 3000);
+    const res = await fetch(`${API_URL}/api/health`, { signal: controller.signal });
+    clearTimeout(timeoutId);
     return res.ok;
   } catch {
     return false;

@@ -168,7 +168,7 @@ ${CHAOS_MODULES.map((m) => `├── ${m}`).join("\n")}`}</pre>
       </div>
 
       <div className="text-center">
-        <Link href="/crash-test?demo=true" className="btn-primary text-base">
+        <Link href="/crash-test/?demo=true" className="btn-primary text-base">
           💀 Try Demo Crash Test
         </Link>
       </div>
