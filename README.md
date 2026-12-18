@@ -6,7 +6,7 @@ A benchmark and adversarial testing platform for AI coding agents. Connect Curso
 
 **Built by [Shubhransh Gupta](https://github.com/shubhransh-gupta)**
 
-**Analyse Mode (hosted):** https://shubhransh-gupta.github.io/failfast-ai/
+**Analyse Mode (hosted):** https://yajur-veda.github.io/failfast-ai/
 
 ---
 
@@ -41,7 +41,7 @@ Your Terminal (Cursor/Codex)  ←→  CLI Bridge  ←→  FailFast API  ←→  
 ## Quick Start (Live Mode)
 
 ```bash
-git clone https://github.com/shubhransh-gupta/failfast-ai.git
+git clone https://github.com/Yajur-Veda/failfast-ai.git
 cd failfast-ai
 npm install
 cd backend && npm install && cd ..
@@ -53,7 +53,7 @@ Then open **http://localhost:3000/run/** and follow the Launch Pad wizard.
 
 **Full setup instructions:** [setup.md](setup.md) · Web app: `/setup/` when running locally
 
-**Try Analyse Mode without setup:** open the [hosted site](https://shubhransh-gupta.github.io/failfast-ai/) or run `npm run dev` and click **Watch Demo**.
+**Try Analyse Mode without setup:** open the [hosted site](https://yajur-veda.github.io/failfast-ai/) or run `npm run dev` and click **Watch Demo**.
 
 ---
 

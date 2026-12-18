@@ -13,9 +13,14 @@ export interface AgentStep {
 export class AgentConnector {
   async prepareRepo(sessionId: string, repoUrl?: string): Promise<void> {
     if (repoUrl) {
+      const safeUrl = repoUrl.trim();
+      if (!/^(https?:\/\/|git@)/.test(safeUrl)) {
+        throw new Error("Invalid repository URL");
+      }
+      const escapedUrl = safeUrl.replace(/'/g, "'\\''");
       await sandboxService.execInSandbox(
         sessionId,
-        `git clone ${repoUrl} /workspace/repo 2>/dev/null || echo "clone skipped (stub)"`
+        `git clone '${escapedUrl}' /workspace/repo 2>/dev/null || echo "clone skipped (stub)"`
       );
     }
   }

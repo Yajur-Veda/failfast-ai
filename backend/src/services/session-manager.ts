@@ -230,6 +230,7 @@ export class SessionManager {
   }
 
   postAgentActivity(sessionId: string, message: string): void {
+    if (!sessions.has(sessionId)) throw new Error("Session not found");
     this.emitFeed(sessionId, "info", `> ${message}`);
     this.broadcast(sessionId, { type: "activity", step: message, status: "running" });
   }

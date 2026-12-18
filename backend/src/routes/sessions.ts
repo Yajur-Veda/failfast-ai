@@ -51,6 +51,15 @@ sessionsRouter.post("/sessions/:id/connect", async (req, res) => {
 
 sessionsRouter.post("/sessions/:id/start", async (req, res) => {
   try {
+    const session = sessionManager.get(req.params.id);
+    if (!session) {
+      res.status(404).json({ error: "Session not found" });
+      return;
+    }
+    if (!session.cliConnected) {
+      res.status(400).json({ error: "CLI not connected" });
+      return;
+    }
     // Start async
     sessionManager.startSession(req.params.id).catch((err) => {
       console.error(`Session ${req.params.id} failed:`, err);
@@ -72,7 +81,7 @@ sessionsRouter.get("/sessions/:id/level", (req, res) => {
 
 sessionsRouter.post("/sessions/:id/agent-done", (req, res) => {
   try {
-    const { notes } = req.body as { notes?: string };
+    const { notes } = (req.body ?? {}) as { notes?: string };
     sessionManager.signalAgentDone(req.params.id, notes);
     res.json({ ok: true });
   } catch (err) {
@@ -82,7 +91,7 @@ sessionsRouter.post("/sessions/:id/agent-done", (req, res) => {
 
 sessionsRouter.post("/sessions/:id/activity", (req, res) => {
   try {
-    const { message } = req.body as { message?: string };
+    const { message } = (req.body ?? {}) as { message?: string };
     if (!message) {
       res.status(400).json({ error: "message required" });
       return;

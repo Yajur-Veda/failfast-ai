@@ -1,5 +1,4 @@
 import { Router } from "express";
-import { getChallenge } from "../data/challenges.js";
 import { crashTestRunner } from "../services/crash-test-runner.js";
 import { sandboxService } from "../services/sandbox.js";
 import type { StartCrashTestRequest } from "../types/index.js";

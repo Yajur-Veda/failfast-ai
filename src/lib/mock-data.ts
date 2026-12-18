@@ -9,7 +9,7 @@ import type {
 
 export const AGENTS = [
   { id: "claude", name: "Claude Code", model: "claude-opus-4", provider: "Anthropic" },
-  { id: "codex", name: "Codex", model: "gpt-4o", provider: "OpenAI" },
+  { id: "codex", name: "Codex", model: "gpt-5", provider: "OpenAI" },
   { id: "cursor", name: "Cursor", model: "composer", provider: "Cursor" },
   { id: "copilot", name: "Copilot", model: "copilot", provider: "GitHub" },
   { id: "gemini", name: "Gemini", model: "gemini-2.5-pro", provider: "Google" },
@@ -185,7 +185,7 @@ export const CHALLENGES: Challenge[] = [
 
 export const LEADERBOARD: LeaderboardEntry[] = [
   { rank: 1, agent: "Claude Code", model: "claude-opus-4", score: 91, levelsSurvived: "7/7", recovery: 94, hallucination: 2, tests: 42, challenge: "Stopwatch", language: "Swift", framework: "SwiftUI", difficulty: 2 },
-  { rank: 2, agent: "Codex", model: "gpt-4o", score: 87, levelsSurvived: "6/7", recovery: 82, hallucination: 7, tests: 38, challenge: "Stopwatch", language: "TypeScript", framework: "React", difficulty: 2 },
+  { rank: 2, agent: "Codex", model: "gpt-5", score: 87, levelsSurvived: "6/7", recovery: 82, hallucination: 7, tests: 38, challenge: "Stopwatch", language: "TypeScript", framework: "React", difficulty: 2 },
   { rank: 3, agent: "Cursor", model: "composer", score: 82, levelsSurvived: "6/7", recovery: 78, hallucination: 5, tests: 35, challenge: "Todo App", language: "TypeScript", framework: "Next.js", difficulty: 3 },
   { rank: 4, agent: "Gemini", model: "gemini-2.5-pro", score: 78, levelsSurvived: "5/7", recovery: 71, hallucination: 8, tests: 31, challenge: "Stopwatch", language: "Python", framework: "FastAPI", difficulty: 2 },
   { rank: 5, agent: "Copilot", model: "copilot", score: 74, levelsSurvived: "5/7", recovery: 65, hallucination: 12, tests: 28, challenge: "Chat App", language: "JavaScript", framework: "Express", difficulty: 4 },

@@ -52,5 +52,5 @@ VERDICT
 "${report.verdict}"
 
 — Built by Shubhransh Gupta
-https://shubhransh-gupta.github.io/failfast-ai`;
+https://yajur-veda.github.io/failfast-ai`;
 }

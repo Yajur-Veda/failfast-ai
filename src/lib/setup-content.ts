@@ -22,7 +22,7 @@ export const PREREQUISITES = [
 export const INSTALL_STEPS = [
   {
     title: "Clone the repository",
-    code: `git clone https://github.com/shubhransh-gupta/failfast-ai.git
+    code: `git clone https://github.com/Yajur-Veda/failfast-ai.git
 cd failfast-ai`,
   },
   {
