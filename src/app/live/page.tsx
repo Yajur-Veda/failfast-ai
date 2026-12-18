@@ -13,7 +13,7 @@ const LIVE_STEPS = [
     num: 1,
     title: "Install locally",
     description: "Clone the repo and install dependencies on your machine.",
-    code: `git clone https://github.com/shubhransh-gupta/failfast-ai.git
+    code: `git clone https://github.com/Yajur-Veda/failfast-ai.git
 cd failfast-ai
 npm install
 cd backend && npm install && cd ..

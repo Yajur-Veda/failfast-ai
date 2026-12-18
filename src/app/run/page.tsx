@@ -10,6 +10,9 @@ import { checkApiHealth, createSession, copyToClipboard } from "@/lib/api-client
 import type { AgentType } from "@/lib/api-client";
 import { cn } from "@/lib/utils";
 
+const LIVE_CHALLENGE_IDS = new Set(["stopwatch", "todo", "chat"]);
+const LIVE_CHALLENGES = CHALLENGES.filter((c) => LIVE_CHALLENGE_IDS.has(c.id));
+
 function RunWizard() {
   const searchParams = useSearchParams();
   const [step, setStep] = useState(1);
@@ -30,11 +33,11 @@ function RunWizard() {
   useEffect(() => {
     checkApiHealth().then(setApiOnline);
     const c = searchParams.get("challenge");
-    if (c) setChallengeId(c);
+    if (c && LIVE_CHALLENGE_IDS.has(c)) setChallengeId(c);
   }, [searchParams]);
 
-  const selectedAgent = AGENT_OPTIONS.find((a) => a.id === agentType)!;
-  const selectedChallenge = CHALLENGES.find((c) => c.id === challengeId)!;
+  const selectedAgent = AGENT_OPTIONS.find((a) => a.id === agentType) ?? AGENT_OPTIONS[0];
+  const selectedChallenge = LIVE_CHALLENGES.find((c) => c.id === challengeId) ?? LIVE_CHALLENGES[0];
 
   const handleAgentSelect = (id: AgentType, name: string) => {
     setAgentType(id);
@@ -134,7 +137,7 @@ function RunWizard() {
         <div className="space-y-4">
           <h2 className="font-bold text-lg">Choose a challenge</h2>
           <div className="grid sm:grid-cols-2 gap-3">
-            {CHALLENGES.slice(0, 6).map((c) => (
+            {LIVE_CHALLENGES.map((c) => (
               <button
                 key={c.id}
                 onClick={() => setChallengeId(c.id)}

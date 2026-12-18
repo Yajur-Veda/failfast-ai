@@ -192,7 +192,7 @@ Get a session ID from the web Launch Pad at /run
     const sessionId = values.session;
     if (!sessionId) {
       console.error("Error: --session <id> is required");
-      console.error("Get a session ID from https://shubhransh-gupta.github.io/failfast-ai/run/");
+      console.error("Get a session ID from https://yajur-veda.github.io/failfast-ai/run/");
       process.exit(1);
     }
     await connectCommand(sessionId, values.api!);

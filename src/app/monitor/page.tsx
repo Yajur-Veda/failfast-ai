@@ -8,6 +8,7 @@ import { CrashLabVisualizer } from "@/components/CrashLabVisualizer";
 import { TerminalFeed } from "@/components/TerminalFeed";
 import { getChallengeById } from "@/lib/mock-data";
 import {
+  getApiUrl,
   getSession,
   connectSessionWs,
   copyToClipboard,
@@ -89,6 +90,9 @@ function MonitorContent() {
       getSession(sessionId).then((s) => {
         setSession(s);
         setCliConnected(s.cliConnected);
+        if (s.score !== undefined) {
+          setComplete({ score: s.score, levelsSurvived: s.levelsSurvived ?? 0, verdict: s.verdict ?? "Test complete." });
+        }
       }).catch(() => {});
     }, 5000);
 
@@ -98,7 +102,7 @@ function MonitorContent() {
     };
   }, [sessionId, handleWsMessage]);
 
-  const cliCommand = `npx failfast-ai connect --session ${sessionId} --api http://localhost:4000`;
+  const cliCommand = `npx failfast-ai connect --session ${sessionId} --api ${getApiUrl()}`;
 
   if (error) {
     return (

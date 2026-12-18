@@ -109,7 +109,7 @@ export function Navbar() {
           </Link>
 
           <a
-            href="https://github.com/shubhransh-gupta/failfast-ai"
+            href="https://github.com/Yajur-Veda/failfast-ai"
             target="_blank"
             rel="noopener noreferrer"
             className="hidden xl:block p-2 text-muted hover:text-foreground transition-colors"

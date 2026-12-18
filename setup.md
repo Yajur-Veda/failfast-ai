@@ -8,7 +8,7 @@
 
 ## Analyse Mode vs Live Mode
 
-- **Analyse Mode** — hosted at https://shubhransh-gupta.github.io/failfast-ai/ or local UI without the API. Browse challenges, watch simulated crash tests, and review sample data. No agent connection.
+- **Analyse Mode** — hosted at https://yajur-veda.github.io/failfast-ai/ or local UI without the API. Browse challenges, watch simulated crash tests, and review sample data. No agent connection.
 - **Live Mode** — local install with `npm run dev:all`. Connect your agent via CLI, run real chaos tests, and get a performance report.
 
 The rest of this guide covers **Live Mode** setup and usage.
@@ -53,7 +53,7 @@ Optional:
 ### Step 1 — Clone the repository
 
 ```bash
-git clone https://github.com/shubhransh-gupta/failfast-ai.git
+git clone https://github.com/Yajur-Veda/failfast-ai.git
 cd failfast-ai
 ```
 
@@ -371,14 +371,14 @@ Use this to compare agents or track improvements over time.
 | Chaos tests on your code | ❌ | ✅ |
 | Real performance report | ❌ | ✅ |
 
-**Analyse Mode** (https://shubhransh-gupta.github.io/failfast-ai/) is static hosting — it shows the UI and simulated demos only. It cannot run the API or connect to your terminal.
+**Analyse Mode** (https://yajur-veda.github.io/failfast-ai/) is static hosting — it shows the UI and simulated demos only. It cannot run the API or connect to your terminal.
 
 **Live Mode** requires running locally with `npm run dev:all`.
 
 ### Try Analyse Mode without setup
 
 ```
-https://shubhransh-gupta.github.io/failfast-ai/crash-test/?demo=true
+https://yajur-veda.github.io/failfast-ai/crash-test/?demo=true
 ```
 
 Or locally:
